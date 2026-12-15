@@ -1,0 +1,5 @@
+<mjml>
+  <mj-body css-class="my-body" id="body-id" background-color="#eeeeee">
+    <mj-section><mj-column><mj-text>hi</mj-text></mj-column></mj-section>
+  </mj-body>
+</mjml>

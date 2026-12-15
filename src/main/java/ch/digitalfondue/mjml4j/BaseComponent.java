@@ -281,8 +281,8 @@ abstract class BaseComponent {
       super.setupPostConstruction();
       cssBoxModel = getBoxModel();
       var tagName = getTagName();
-      context.addHeadStyle(tagName, headStyle());
-      context.addComponentHeadStyle(componentsHeadStyle());
+      context.addHeadStyle(tagName, this::headStyle);
+      context.addComponentHeadStyle(this::componentsHeadStyle);
 
       setupStyles(styleLibraries);
     }
@@ -307,11 +307,11 @@ abstract class BaseComponent {
 
       if (hasParentComponent() && getParent() instanceof BodyComponent parent) {
 
-        containerWidth =
-            containerWidth.withValue(parent.getContainerInnerWidth() - paddings - borders);
+        var parentContainerWidth = parent.getChildContainerWidth();
 
-        return new CssBoxModel(
-            parent.getContainerInnerWidth(), borders, paddings, containerWidth.value());
+        containerWidth = containerWidth.withValue(parentContainerWidth - paddings - borders);
+
+        return new CssBoxModel(parentContainerWidth, borders, paddings, containerWidth.value());
       }
       return new CssBoxModel(containerWidth.value(), borders, paddings, containerWidth.value());
     }
@@ -341,6 +341,12 @@ abstract class BaseComponent {
 
     double getContainerInnerWidth() {
       return cssBoxModel.boxWidth();
+    }
+
+    // the container width that is made available to the children of this component.
+    // By default, the inner width, but some components are overriding it.
+    double getChildContainerWidth() {
+      return getContainerInnerWidth();
     }
 
     double getContainerOuterWidth() {

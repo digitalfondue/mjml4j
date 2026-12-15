@@ -17,7 +17,10 @@ class MjmlComponentSection extends BaseComponent.BodyComponent {
 
   @Override
   LocalContext getChildContext() {
-    return localContext.withGap(getAttribute("gap"));
+    return localContext
+        .withGap(getAttribute("gap"))
+        .withGutter(getAttribute("gutter"))
+        .withDirection(getAttribute("direction"));
   }
 
   private boolean hasBackground() {
@@ -55,6 +58,7 @@ class MjmlComponentSection extends BaseComponent.BodyComponent {
           entry("border-top", of(null)),
           entry("direction", of("ltr")),
           entry("full-width", of(null)),
+          entry("gutter", of(null)),
           entry("padding", of("20px 0")),
           entry("padding-top", of(null)),
           entry("padding-bottom", of(null)),

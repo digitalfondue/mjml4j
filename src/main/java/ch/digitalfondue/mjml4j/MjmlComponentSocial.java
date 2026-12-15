@@ -61,7 +61,8 @@ class MjmlComponentSocial extends BaseComponent.BodyComponent {
   String getInheritingAttribute(String attributeName) {
     return switch (attributeName) {
       case "padding" -> getAttribute("inner-padding");
-      case "border-radius",
+      case "border",
+          "border-radius",
           "color",
           "font-family",
           "font-size",

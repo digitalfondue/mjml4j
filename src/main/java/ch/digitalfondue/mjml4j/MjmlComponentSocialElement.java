@@ -143,6 +143,7 @@ class MjmlComponentSocialElement extends BaseComponent.BodyComponent {
           entry("icon-position", of("left")),
           entry("background-color", of(null, AttributeType.COLOR)),
           entry("color", of("#000", AttributeType.COLOR)),
+          entry("border", of("0")),
           entry("border-radius", of("3px")),
           entry("font-family", of("Ubuntu, Helvetica, Arial, sans-serif")),
           entry("font-size", of("13px")),
@@ -219,7 +220,11 @@ class MjmlComponentSocialElement extends BaseComponent.BodyComponent {
             socialAttributes.iconSize));
 
     cssStyleLibraries.add(
-        "img", mapOf("border-radius", getAttribute("border-radius"), "display", "block"));
+        "img",
+        mapOf(
+            "border", getAttribute("border"),
+            "border-radius", getAttribute("border-radius"),
+            "display", "block"));
 
     cssStyleLibraries.add(
         "tdText",

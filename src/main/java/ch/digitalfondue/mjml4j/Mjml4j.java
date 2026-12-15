@@ -8,6 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.FileSystem;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.*;
 import java.util.regex.Pattern;
@@ -165,6 +166,8 @@ public final class Mjml4j {
   }
 
   private static final Configuration DEFAULT_CONFIG = new Configuration("und", TextDirection.AUTO);
+
+  private static final String MJ_INCLUDE_DENIED = "<!-- mj-include denied -->";
   private static final Set<Option> PARSE_AND_SERIALIZATION_OPTS =
       EnumSet.of(
           Option.DISABLE_IGNORE_TOKEN_IN_BODY_START_TAG,
@@ -328,9 +331,11 @@ public final class Mjml4j {
                 """);
     buildFontsTags(body, context, res);
     buildMediaQueriesTags(forceOWADesktop, context, res);
-    if (!context.componentsHeadStyle.isEmpty() || !context.headStyle.isEmpty()) {
+    var componentsHeadStyle = context.resolvedComponentsHeadStyle();
+    var headStyle = context.resolvedHeadStyle();
+    if (!componentsHeadStyle.isEmpty() || !headStyle.isEmpty()) {
       res.append("    \n    \n    <style type=\"text/css\">\n");
-      buildComponentsHeadStyleAndHeadStyle(context, res);
+      buildComponentsHeadStyleAndHeadStyle(componentsHeadStyle, headStyle, res);
       res.append("    \n    \n    </style>\n");
     }
     if (!context.styles.isEmpty()) {
@@ -342,8 +347,15 @@ public final class Mjml4j {
     }
     res.append(headRaw);
     res.append("    \n  </head>\n");
-    res.append("  <body style=\"word-spacing:normal;"); // TODO: see
-    // https://github.com/mjmlio/mjml/blob/master/packages/mjml-core/src/helpers/skeleton.js
+    // see https://github.com/mjmlio/mjml/blob/master/packages/mjml-body/src/index.js
+    res.append("  <body");
+    if (!isNullOrWhiteSpace(context.bodyId)) {
+      res.append(" id=\"").append(context.bodyId).append("\"");
+    }
+    if (!isNullOrWhiteSpace(context.bodyCssClass)) {
+      res.append(" class=\"").append(context.bodyCssClass).append("\"");
+    }
+    res.append(" style=\"word-spacing:normal;");
     if (!isNullOrWhiteSpace(context.backgroundColor)) {
       res.append("background-color:").append(context.backgroundColor).append(";");
     }
@@ -387,16 +399,29 @@ public final class Mjml4j {
   }
 
   private static void buildComponentsHeadStyleAndHeadStyle(
-      GlobalContext context, StringBuilder sb) {
-    for (var css : context.componentsHeadStyle) {
+      List<String> componentsHeadStyle, LinkedHashMap<String, String> headStyle, StringBuilder sb) {
+    for (var css : componentsHeadStyle) {
       sb.append(css).append("\n");
     }
-    for (var css : context.headStyle.entrySet()) {
-      if (isNullOrWhiteSpace(css.getValue())) {
-        continue;
-      }
+    for (var css : headStyle.entrySet()) {
       sb.append(css.getValue()).append("\n");
     }
+  }
+
+  // group the media queries with the same rule in a single selector list, as mjml does
+  private static List<String> groupMediaQueries(
+      LinkedHashMap<String, String> mediaQueries, String prefix) {
+    var grouped = new LinkedHashMap<String, List<String>>();
+    for (var mediaQuery : mediaQueries.entrySet()) {
+      grouped
+          .computeIfAbsent(mediaQuery.getValue(), k -> new ArrayList<>())
+          .add(prefix + "." + mediaQuery.getKey());
+    }
+    var res = new ArrayList<String>();
+    for (var entry : grouped.entrySet()) {
+      res.add(String.join(", ", entry.getValue()) + " " + entry.getKey());
+    }
+    return res;
   }
 
   private static void buildMediaQueriesTags(
@@ -406,14 +431,12 @@ public final class Mjml4j {
       return;
     }
 
+    var baseMediaQueries = groupMediaQueries(context.mediaQueries, "");
+
     sb.append("  <style type=\"text/css\">\n");
     sb.append("    @media only screen and (min-width:").append(context.breakpoint).append(") {\n");
-    for (var mediaQuery : context.mediaQueries.entrySet()) {
-      sb.append("      .")
-          .append(mediaQuery.getKey())
-          .append(" ")
-          .append(mediaQuery.getValue())
-          .append("\n");
+    for (var mediaQuery : baseMediaQueries) {
+      sb.append("      ").append(mediaQuery).append("\n");
     }
     sb.append("    }\n");
     sb.append("\n");
@@ -423,24 +446,16 @@ public final class Mjml4j {
     sb.append("  <style media=\"screen and (min-width:")
         .append(context.breakpoint)
         .append(")\">\n");
-    for (var mediaQuery : context.mediaQueries.entrySet()) {
-      sb.append("    .moz-text-html .")
-          .append(mediaQuery.getKey())
-          .append(" ")
-          .append(mediaQuery.getValue())
-          .append("\n");
+    for (var mediaQuery : groupMediaQueries(context.mediaQueries, ".moz-text-html ")) {
+      sb.append("    ").append(mediaQuery).append("\n");
     }
     sb.append("\n");
     sb.append("  </style>\n");
 
     if (forceOWADesktop) {
       sb.append("  <style type=\"text/css\">\n");
-      for (var mediaQuery : context.mediaQueries.entrySet()) {
-        sb.append("      [owa] .")
-            .append(mediaQuery.getKey())
-            .append(" ")
-            .append(mediaQuery.getValue())
-            .append("\n");
+      for (var mediaQuery : baseMediaQueries) {
+        sb.append("      [owa] ").append(mediaQuery).append("\n");
       }
       sb.append("  </style>\n");
     }
@@ -593,7 +608,7 @@ public final class Mjml4j {
       Element element, BaseComponent parent, GlobalContext context) {
     var path = element.getAttribute("path");
     if (context.includeResolver == null || path == null || path.isEmpty()) {
-      return new HtmlComponent.HtmlRawComponent(element, parent, context);
+      return new MjmlComponentRaw(element, parent, context, MJ_INCLUDE_DENIED);
     }
 
     var includeResolver = context.includeResolver;
@@ -605,6 +620,10 @@ public final class Mjml4j {
       if (context.currentResourcePaths.contains(resolvedPath)) {
         throw new IllegalStateException("Circular inclusion detected on file : " + resolvedPath);
       }
+    } catch (NoSuchFileException e) {
+      // mjml consider a non existent file as a denied include (the path is not within the allowed
+      // roots)
+      return new MjmlComponentRaw(element, parent, context, MJ_INCLUDE_DENIED);
     } catch (IOException e) {
       resource = "<!-- mj-include fails to read file : " + path + " at " + resolvedPath + " -->";
       return new MjmlComponentRaw(element, parent, context, resource);

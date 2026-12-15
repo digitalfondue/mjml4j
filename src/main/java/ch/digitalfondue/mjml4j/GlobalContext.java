@@ -4,6 +4,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.function.Supplier;
 import org.w3c.dom.Document;
 
 class GlobalContext {
@@ -14,6 +15,8 @@ class GlobalContext {
   String breakpoint = "480px";
   String containerWidth = "600px";
   String backgroundColor = "";
+  String bodyId = "";
+  String bodyCssClass = "";
   final String language;
   final String dir;
   //
@@ -29,8 +32,10 @@ class GlobalContext {
           "Lato", "https://fonts.googleapis.com/css?family=Lato:300,400,500,700",
           "Roboto", "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700",
           "Ubuntu", "https://fonts.googleapis.com/css?family=Ubuntu:300,400,500,700");
-  final LinkedHashMap<String, String> headStyle = new LinkedHashMap<>();
-  final List<String> componentsHeadStyle = new ArrayList<>();
+  // the head styles are lazily evaluated: they can depend on the breakpoint, which can be
+  // defined in the head (mj-breakpoint) after the components have been processed
+  final LinkedHashMap<String, Supplier<String>> headStyle = new LinkedHashMap<>();
+  final List<Supplier<String>> componentsHeadStyle = new ArrayList<>();
 
   final LinkedHashMap<String, String> mediaQueries = new LinkedHashMap<>();
 
@@ -91,38 +96,62 @@ class GlobalContext {
     }
   }
 
-  void addHeadStyle(String componentName, String css) {
-    if (Utils.isNullOrWhiteSpace(componentName)
-        || Utils.isNullOrWhiteSpace(css)
-        || headStyle.containsKey(componentName)) {
+  void addHeadStyle(String componentName, Supplier<String> css) {
+    if (Utils.isNullOrWhiteSpace(componentName) || headStyle.containsKey(componentName)) {
       return;
     }
     headStyle.put(componentName, css);
   }
 
-  void addComponentHeadStyle(String css) {
-    if (Utils.isNullOrWhiteSpace(css)) {
-      return;
+  List<String> resolvedComponentsHeadStyle() {
+    var res = new ArrayList<String>();
+    for (var css : componentsHeadStyle) {
+      var value = css.get();
+      if (!Utils.isNullOrWhiteSpace(value)) {
+        res.add(value);
+      }
     }
+    return res;
+  }
+
+  LinkedHashMap<String, String> resolvedHeadStyle() {
+    var res = new LinkedHashMap<String, String>();
+    for (var css : headStyle.entrySet()) {
+      var value = css.getValue().get();
+      if (!Utils.isNullOrWhiteSpace(value)) {
+        res.put(css.getKey(), value);
+      }
+    }
+    return res;
+  }
+
+  void addComponentHeadStyle(Supplier<String> css) {
     componentsHeadStyle.add(css);
   }
 
   void addMediaQuery(String className, CssUnitParser.CssParsedUnit cssParsedUnit) {
-    var mediaQuery =
-        "{\n        width: "
-            + cssParsedUnit
-            + " !important;\n        max-width: "
-            + cssParsedUnit
-            + ";\n      }";
+    addMediaQuery(className, cssParsedUnit, null);
+  }
+
+  void addMediaQuery(String className, CssUnitParser.CssParsedUnit cssParsedUnit, String padding) {
+    var declarations = new ArrayList<String>();
+    if (cssParsedUnit != null) {
+      declarations.add("width: " + cssParsedUnit + " !important;");
+      declarations.add("max-width: " + cssParsedUnit + ";");
+    }
+    if (!Utils.isNullOrWhiteSpace(padding)) {
+      declarations.add("padding: " + padding + " !important;");
+    }
+    var mediaQueryString = "{\n        " + String.join("\n        ", declarations) + "\n      }";
 
     if (mediaQueries.containsKey(className)) {
       var mediaQueryCurrent = mediaQueries.get(className);
 
-      if (Utils.equalsIgnoreCase(mediaQueryCurrent, mediaQuery)) {
+      if (Utils.equalsIgnoreCase(mediaQueryCurrent, mediaQueryString)) {
         return;
       }
     }
-    mediaQueries.put(className, mediaQuery);
+    mediaQueries.put(className, mediaQueryString);
   }
 
   void setClassAttribute(String attributeName, String className, String value) {

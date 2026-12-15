@@ -1,0 +1,22 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-group>
+        <mj-column width="50%"><mj-text>a</mj-text></mj-column>
+        <mj-column width="50%"><mj-text>b</mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section>
+      <mj-group>
+        <mj-column><mj-text>c</mj-text></mj-column>
+        <mj-column><mj-text>d</mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section>
+      <mj-group padding="10px" width="400px">
+        <mj-column width="33.333333333333336%"><mj-text>e</mj-text></mj-column>
+        <mj-column width="200px"><mj-text>f</mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+  </mj-body>
+</mjml>

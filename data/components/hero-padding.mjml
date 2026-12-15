@@ -1,0 +1,13 @@
+<mjml>
+  <mj-body>
+    <mj-hero mode="fixed-height" height="400px" background-width="600px" background-height="400px" background-url="https://x/y.png" padding="10px 20px" border-radius="10px" inner-padding="20px" inner-background-color="#ffffff">
+      <mj-text>Hello</mj-text>
+    </mj-hero>
+    <mj-hero mode="fluid-height" background-width="600px" background-height="300px" background-url="https://x/y.png" padding="5px 15px">
+      <mj-text>Fluid</mj-text>
+    </mj-hero>
+    <mj-hero mode="fixed-height" height="200px" background-width="600px" background-height="200px" background-url="https://x/y.png" padding="10px 20px 10px 20px" inner-padding="5px">
+      <mj-button href="#">Click</mj-button>
+    </mj-hero>
+  </mj-body>
+</mjml>

@@ -1,0 +1,25 @@
+<mjml>
+  <mj-body>
+    <mj-section gutter="20px">
+      <mj-column width="25%"><mj-text>a</mj-text></mj-column>
+      <mj-column width="25%"><mj-text>b</mj-text></mj-column>
+      <mj-column width="25%"><mj-text>c</mj-text></mj-column>
+      <mj-column width="25%"><mj-text>d</mj-text></mj-column>
+    </mj-section>
+    <mj-section gutter="4%" direction="rtl">
+      <mj-column><mj-text>e</mj-text></mj-column>
+      <mj-column><mj-text>f</mj-text></mj-column>
+      <mj-column><mj-text>g</mj-text></mj-column>
+    </mj-section>
+    <mj-section gutter="12px">
+      <mj-group>
+        <mj-column><mj-text>h</mj-text></mj-column>
+        <mj-column><mj-text>i</mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section gutter="10px">
+      <mj-column padding="0"><mj-text>j</mj-text></mj-column>
+      <mj-column padding="5px"><mj-text>k</mj-text></mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>
