@@ -1,0 +1,34 @@
+<mjml>
+  <mj-head>
+    <mj-raw>
+      <meta name="x-raw-head" content="yes" />
+    </mj-raw>
+    <mj-style>
+      .raw-test { color: #123456; }
+    </mj-style>
+  </mj-head>
+  <mj-body>
+    <mj-raw>
+      <div class="raw-body">raw content in the body</div>
+    </mj-raw>
+    <mj-section>
+      <mj-raw>
+        <div class="raw-section">raw content in a section</div>
+      </mj-raw>
+      <mj-column>
+        <mj-raw>
+          <span class="raw-column">raw content in a column</span>
+        </mj-raw>
+        <mj-text css-class="raw-test">text next to raw content</mj-text>
+        <mj-raw>
+          <!-- a comment in a column -->
+          <table>
+            <tr>
+              <td>a raw table</td>
+            </tr>
+          </table>
+        </mj-raw>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

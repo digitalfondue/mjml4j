@@ -1,0 +1,14 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-button name="a-name" title="a-title" rel="noopener" href="https://example.com/">link button</mj-button>
+        <mj-button name="p-name" title="p-title">paragraph button</mj-button>
+        <mj-button background-color="none" title="no background">no background color</mj-button>
+        <mj-button background-color="#ff0000" title="background">red background</mj-button>
+        <mj-button text-align="right" href="https://example.com/">text-align right</mj-button>
+        <mj-button text-align="left" href="https://example.com/">text-align left</mj-button>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

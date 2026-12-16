@@ -99,8 +99,12 @@ class MjmlComponentButton extends BaseComponent.BodyComponent {
             "text-transform", getAttribute("text-transform"),
             "padding", getAttribute("inner-padding"),
             "mso-padding-alt", "0px",
-            "text-align", getAttribute("text-align"),
             "border-radius", getAttribute("border-radius")));
+  }
+
+  private String getBgColorAttribute() {
+    var backgroundColor = getAttribute("background-color");
+    return "none".equals(backgroundColor) ? null : backgroundColor;
   }
 
   private String calculateAWidth(String content) {
@@ -144,7 +148,7 @@ class MjmlComponentButton extends BaseComponent.BodyComponent {
         htmlAttributes(
             mapOf(
                 "align", "center",
-                "bgcolor", getAttribute("background-color"),
+                "bgcolor", getBgColorAttribute(),
                 "role", "presentation",
                 "style", "td",
                 "valign", getAttribute("vertical-align"))),
@@ -159,6 +163,7 @@ class MjmlComponentButton extends BaseComponent.BodyComponent {
                     "href", getAttribute("href"),
                     "rel", getAttribute("rel"),
                     "name", getAttribute("name"),
+                    "title", getAttribute("title"),
                     "style", "content",
                     "target", tag.equals("a") ? getAttribute("target") : null)))
         .append("> ");

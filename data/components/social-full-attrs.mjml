@@ -1,0 +1,43 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-social
+          align="left"
+          border="1px solid #ff0000"
+          border-radius="5px"
+          container-background-color="#123456"
+          color="#654321"
+          font-family="Georgia, serif"
+          font-size="14px"
+          font-style="italic"
+          font-weight="bold"
+          icon-size="30px"
+          icon-height="30px"
+          icon-padding="1px 2px 3px 4px"
+          inner-padding="10px 20px 30px 40px"
+          line-height="150%"
+          mode="horizontal"
+          padding-bottom="10px"
+          padding-left="10px"
+          padding-right="10px"
+          padding-top="10px"
+          padding="10px 20px 30px 40px"
+          table-layout="auto"
+          text-padding="1px 2px 3px 4px"
+          text-decoration="underline"
+          vertical-align="top"
+        >
+          <mj-social-element
+            name="facebook"
+            href="https://example.com/1"
+          />
+          <mj-social-element
+            name="twitter"
+            href="https://example.com/2"
+          />
+        </mj-social>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

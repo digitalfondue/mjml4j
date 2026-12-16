@@ -1,0 +1,12 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-social border="2px solid red" icon-size="24px">
+          <mj-social-element name="facebook" href="https://x">fb</mj-social-element>
+          <mj-social-element name="github" border="1px dotted blue">gh</mj-social-element>
+        </mj-social>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

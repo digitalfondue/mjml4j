@@ -1,0 +1,15 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column width="300px" mobileWidth="mobileWidth"><mj-text>a</mj-text></mj-column>
+      <mj-column mobileWidth="mobileWidth"><mj-text>b</mj-text></mj-column>
+      <mj-column width="33.4%" mobileWidth="mobileWidth"><mj-text>c</mj-text></mj-column>
+    </mj-section>
+    <mj-section gutter="10px">
+      <mj-group>
+        <mj-column width="200px"><mj-text>d</mj-text></mj-column>
+        <mj-column><mj-text>e</mj-text></mj-column>
+      </mj-group>
+    </mj-section>
+  </mj-body>
+</mjml>

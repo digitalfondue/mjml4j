@@ -1,0 +1,28 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-social mode="vertical" align="left" icon-size="40px" icon-height="40px" icon-padding="4px" text-padding="0 10px" inner-padding="2px 5px" border="1px solid #cccccc" border-radius="4px">
+          <mj-social-element name="facebook" href="https://example.com/fb">Facebook</mj-social-element>
+          <mj-social-element name="twitter" href="https://example.com/tw" background-color="#00acee" color="#ffffff">Twitter</mj-social-element>
+          <mj-social-element name="linkedin" href="https://example.com/li" src="https://example.com/custom-icon.png" alt="custom" title="custom title">Linkedin</mj-social-element>
+        </mj-social>
+      </mj-column>
+      <mj-column>
+        <mj-social mode="horizontal" align="center" icon-size="20px" font-size="11px" font-family="Georgia, serif" color="#333333">
+          <mj-social-element name="github" href="https://example.com/gh" />
+          <mj-social-element name="x" href="https://example.com/x" />
+          <mj-social-element name="instagram" href="https://example.com/ig" icon-position="right">Instagram</mj-social-element>
+        </mj-social>
+      </mj-column>
+    </mj-section>
+    <mj-section>
+      <mj-column>
+        <mj-social mode="horizontal" icon-position="right" icon-align="middle">
+          <mj-social-element name="facebook-noshare" href="https://example.com/fbn" />
+          <mj-social-element name="twitter-noshare" href="https://example.com/twn" />
+        </mj-social>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

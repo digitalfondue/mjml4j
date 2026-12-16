@@ -125,7 +125,8 @@ class MjmlComponentImage extends BaseComponent.BodyComponent {
                   "href", getAttribute("href"),
                   "target", getAttribute("target"),
                   "rel", getAttribute("rel"),
-                  "name", getAttribute("name"))),
+                  "name", getAttribute("name"),
+                  "title", getAttribute("title"))),
           res);
     }
     renderer.openCloseTag(

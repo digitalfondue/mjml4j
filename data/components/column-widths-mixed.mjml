@@ -1,0 +1,37 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column width="25%">
+        <mj-text>25%</mj-text>
+      </mj-column>
+      <mj-column width="25%" mobile-width="50%">
+        <mj-text>25% mobile 50%</mj-text>
+      </mj-column>
+      <mj-column width="150px">
+        <mj-text>150px</mj-text>
+      </mj-column>
+      <mj-column>
+        <mj-text>auto</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section>
+      <mj-column width="33%" vertical-align="bottom">
+        <mj-text>33% bottom</mj-text>
+      </mj-column>
+      <mj-column width="33.5%" vertical-align="middle">
+        <mj-text>33.5% middle</mj-text>
+      </mj-column>
+      <mj-column width="33.5%" vertical-align="top">
+        <mj-text>33.5% top</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section>
+      <mj-column width="220px" padding="10px">
+        <mj-text>220px with padding</mj-text>
+      </mj-column>
+      <mj-column width="220px" padding="0 30px" border="1px solid #000000">
+        <mj-text>220px with horizontal padding and border</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

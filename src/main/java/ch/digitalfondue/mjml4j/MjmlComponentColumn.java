@@ -41,6 +41,173 @@ class MjmlComponentColumn extends BaseComponent.BodyComponent {
         .sum();
   }
 
+  // column gutter: the gutter is defined on the parent mj-section
+  private boolean hasColumnGutter() {
+    var gutter = localContext.gutter();
+    return gutter != null && !gutter.isEmpty();
+  }
+
+  private double getNormalizedGutterValue(String targetUnit) {
+    var gutter = localContext.gutter();
+    if (Utils.isNullOrWhiteSpace(gutter)) {
+      return 0;
+    }
+    var parsedGutter = CssUnitParser.parse(gutter);
+    var targetIsPercent = "%".equals(targetUnit);
+    var gutterIsPercent = parsedGutter.isPercent();
+    if (gutterIsPercent == targetIsPercent) {
+      return parsedGutter.valueFullPrecision();
+    }
+    if (targetIsPercent) {
+      return parsedGutter.valueFullPrecision() / getParentContainerWidth() * 100;
+    }
+    return getParentContainerWidth() * parsedGutter.valueFullPrecision() / 100;
+  }
+
+  private int getSiblingCount() {
+    if (!hasParentComponent()) {
+      return 1;
+    }
+    return (int)
+        getParent().getChildren().stream()
+            .filter(c -> !(c instanceof HtmlComponent.HtmlTextComponent))
+            .count();
+  }
+
+  private boolean isFirstSibling() {
+    return index == 0;
+  }
+
+  private boolean isLastSibling() {
+    return index + 1 == getSiblingCount();
+  }
+
+  private String getDesktopUnit() {
+    return getParsedWidth().unit();
+  }
+
+  private record DesktopWidth(double parsedWidth, boolean percent) {}
+
+  private DesktopWidth getDesktopWidth() {
+    var parsedWidth = getParsedWidth();
+    var unit = parsedWidth.unit();
+    if (!hasColumnGutter()) {
+      return new DesktopWidth(
+          "px".equals(unit)
+              ? normalizePxValue(parsedWidth.valueFullPrecision())
+              : parsedWidth.valueFullPrecision(),
+          parsedWidth.isPercent());
+    }
+    var sibling = getSiblingCount();
+    var gutter = getNormalizedGutterValue(unit);
+    var reduction = gutter * (sibling - 1) / sibling;
+    var reducedWidth =
+        Math.max(
+            0,
+            Double.parseDouble(
+                Utils.normalizeUnitValue(parsedWidth.valueFullPrecision() - reduction)));
+    if ("px".equals(unit)) {
+      var floorWidth = Math.floor(reducedWidth);
+      var fractional = reducedWidth - floorWidth;
+      var extraPixels = Math.max(0, Math.min(sibling, Math.round(sibling * fractional)));
+      return new DesktopWidth(floorWidth + (index < extraPixels ? 1 : 0), false);
+    }
+    return new DesktopWidth(reducedWidth, true);
+  }
+
+  // padding top/right/bottom/left for the desktop (media query/gutter class)
+  private double[] getDesktopPaddingValues(String unit) {
+    var isPx = "px".equals(unit);
+    var gutter = getNormalizedGutterValue(unit);
+    var normalizedGutter = isPx ? normalizePxValue(gutter) : gutter;
+    var halfLeading = isPx ? Math.ceil(normalizedGutter / 2) : normalizedGutter / 2;
+    var halfTrailing = isPx ? Math.floor(normalizedGutter / 2) : normalizedGutter / 2;
+    var isRtl = "rtl".equals(localContext.direction());
+    if (getSiblingCount() == 1) {
+      return new double[] {0, 0, 0, 0};
+    }
+    // top, right, bottom, left
+    if (isRtl) {
+      return new double[] {
+        0, isFirstSibling() ? 0 : halfTrailing, 0, isLastSibling() ? 0 : halfLeading
+      };
+    }
+    return new double[] {
+      0, isLastSibling() ? 0 : halfLeading, 0, isFirstSibling() ? 0 : halfTrailing
+    };
+  }
+
+  private double[] getMobilePaddingValues() {
+    var half = getNormalizedGutterValue("%") / 2;
+    return new double[] {isFirstSibling() ? 0 : half, 0, isLastSibling() ? 0 : half, 0};
+  }
+
+  private static String formatPadding(double[] values, String unit) {
+    return new StringBuilder()
+        .append(Utils.normalizeUnitValue(values[0]))
+        .append(unit)
+        .append(" ")
+        .append(Utils.normalizeUnitValue(values[1]))
+        .append(unit)
+        .append(" ")
+        .append(Utils.normalizeUnitValue(values[2]))
+        .append(unit)
+        .append(" ")
+        .append(Utils.normalizeUnitValue(values[3]))
+        .append(unit)
+        .toString();
+  }
+
+  private static String formatPaddingPx(double[] values) {
+    return new StringBuilder()
+        .append(doubleToString(normalizePxValue(values[0])))
+        .append("px ")
+        .append(doubleToString(normalizePxValue(values[1])))
+        .append("px ")
+        .append(doubleToString(normalizePxValue(values[2])))
+        .append("px ")
+        .append(doubleToString(normalizePxValue(values[3])))
+        .append("px")
+        .toString();
+  }
+
+  private String getDesktopPadding() {
+    var unit = getDesktopUnit();
+    var values = getDesktopPaddingValues(unit);
+    return "px".equals(unit) ? formatPaddingPx(values) : formatPadding(values, unit);
+  }
+
+  private String getMobilePadding() {
+    return formatPadding(getMobilePaddingValues(), "%");
+  }
+
+  private String getDesktopGutterClassName() {
+    var gutterUnit = getDesktopUnit();
+    var gutter = getNormalizedGutterValue(gutterUnit);
+    var gutterUnitToken = "%".equals(gutterUnit) ? "per" : gutterUnit;
+    var directionToken = "rtl".equals(localContext.direction()) ? "-rtl" : "";
+    var normalizedGutter = "px".equals(gutterUnit) ? normalizePxValue(gutter) : gutter;
+    var gutterToken = String.valueOf(Utils.normalizeUnitValue(normalizedGutter)).replace('.', '-');
+    return "mj-column-gutter-"
+        + getSiblingCount()
+        + "-"
+        + (index + 1)
+        + "-"
+        + gutterUnitToken
+        + "-"
+        + gutterToken
+        + directionToken;
+  }
+
+  private String getMobileGutterPadding() {
+    // group columns don't stack on mobile: keep the desktop horizontal padding
+    return localContext.isInGroup() ? getDesktopPadding() : getMobilePadding();
+  }
+
+  private String getOutlookGutterPadding() {
+    return formatPaddingPx(getDesktopPaddingValues("px"));
+  }
+
   @Override
   CssBoxModel getBoxModel() {
 
@@ -57,7 +224,7 @@ class MjmlComponentColumn extends BaseComponent.BodyComponent {
     if (hasParentComponent()) {
       var parent = (BodyComponent) getParentComponent();
       parentSectionColumnCount = getSectionColumnCount();
-      var sectionWidth = parent.cssBoxModel.boxWidth();
+      var sectionWidth = parent.getChildContainerWidth();
       if (hasAttribute("width")) {
         containerWidth = getAttribute("width");
       } else {
@@ -81,6 +248,13 @@ class MjmlComponentColumn extends BaseComponent.BodyComponent {
         parsedContainerWidth.value(), borders, paddings, parsedContainerWidth.value());
   }
 
+  private long getParentContainerWidth() {
+    if (hasParentComponent() && getParentComponent() instanceof BodyComponent parent) {
+      return (long) parent.getChildContainerWidth();
+    }
+    return (long) CssUnitParser.parse(context.containerWidth).value();
+  }
+
   private CssUnitParser.CssParsedUnit getParsedWidth() {
     String width =
         hasAttribute("width")
@@ -91,21 +265,39 @@ class MjmlComponentColumn extends BaseComponent.BodyComponent {
 
   private String getMobileWidth() {
     var width = getAttribute("width");
-    var mobileWidth = getAttribute("mobileWidth");
+    // note: the attribute name is lowercased by the html parser
+    var mobileWidth = getAttribute("mobilewidth");
 
     if (!"mobileWidth".equals(mobileWidth)) {
       return "100%";
     }
 
+    // group columns don't stack on mobile: use the gutter reduced desktop width
+    if (localContext.isInGroup() && hasColumnGutter()) {
+      var desktopWidth = getDesktopWidth();
+      if (desktopWidth.percent()) {
+        return Utils.normalizeUnitValue(desktopWidth.parsedWidth()) + "%";
+      }
+      return Utils.normalizeUnitValue(desktopWidth.parsedWidth() / getParentContainerWidth() * 100)
+          + "%";
+    }
+
     if (Utils.isNullOrWhiteSpace(width)) {
-      return doubleToString(100. / parentSectionColumnCount) + "%";
+      return (int) (100. / parentSectionColumnCount) + "%";
     }
 
     var parsedWidth = CssUnitParser.parse(width);
 
     return parsedWidth.isPercent()
         ? width
-        : doubleToString(parsedWidth.value() / CssUnitParser.parse(containerWidth).value()) + "%";
+        : Utils.normalizeUnitValue(
+                parsedWidth.valueFullPrecision() / getParentContainerWidth() * 100)
+            + "%";
+  }
+
+  // mjml normalize the pixel value to an integer, see MjColumn.normalizePxValue
+  private static double normalizePxValue(double value) {
+    return Math.round(value);
   }
 
   String getWidthAsPixel() {
@@ -113,22 +305,29 @@ class MjmlComponentColumn extends BaseComponent.BodyComponent {
     var parsedWidth = getParsedWidth();
     var parsedContainerWidth = CssUnitParser.parse(containerWidth);
 
-    // we don't want to cut off the precision if percent
-    return parsedWidth.isPercent()
-        ? parsedContainerWidth.toFullPrecisionString()
-        : parsedWidth.toString();
+    // the percent value is resolved in the container width, we just need to remove the precision
+    return doubleToString(
+            parsedWidth.isPercent()
+                ? normalizePxValue(parsedContainerWidth.valueFullPrecision())
+                : normalizePxValue(parsedWidth.valueFullPrecision()))
+        + "px";
   }
 
   private String getColumnClass() {
     var parsedWidth = getParsedWidth();
-    var formattedClassNb = doubleToString(parsedWidth.value()).replace('.', '-');
+    var formattedClassNb = doubleToString(getDesktopWidth().parsedWidth()).replace('.', '-');
 
     var className =
         parsedWidth.isPercent()
             ? "mj-column-per-" + formattedClassNb
             : "mj-column-px-" + formattedClassNb;
 
-    context.addMediaQuery(className, parsedWidth);
+    context.addMediaQuery(className, parsedWidth.withValue(getDesktopWidth().parsedWidth()));
+
+    if (hasColumnGutter() && !localContext.isInGroup()) {
+      // group columns already carry the gutter padding inline
+      context.addMediaQuery(getDesktopGutterClassName(), null, getDesktopPadding());
+    }
     return className;
   }
 
@@ -154,6 +353,7 @@ class MjmlComponentColumn extends BaseComponent.BodyComponent {
           entry("inner-border-right", of(null)),
           entry("inner-border-top", of(null)),
           entry("padding", of(null)),
+          entry("mobilewidth", of(null)),
           entry("vertical-align", of("top")),
           entry("width", of(null)));
 
@@ -165,8 +365,7 @@ class MjmlComponentColumn extends BaseComponent.BodyComponent {
   @Override
   void setupStyles(CssStyleLibraries cssStyleLibraries) {
     var bHasGutter = hasGutter();
-    cssStyleLibraries.add(
-        "div",
+    var divStyle =
         mapOf(
             "font-size",
             "0px",
@@ -179,7 +378,11 @@ class MjmlComponentColumn extends BaseComponent.BodyComponent {
             "vertical-align",
             getAttribute("vertical-align"),
             "width",
-            getMobileWidth()));
+            getMobileWidth());
+    if (hasColumnGutter()) {
+      divStyle.put("padding", getMobileGutterPadding());
+    }
+    cssStyleLibraries.add("div", divStyle);
 
     var tableStyle =
         mapOf(
@@ -211,11 +414,14 @@ class MjmlComponentColumn extends BaseComponent.BodyComponent {
     }
     cssStyleLibraries.add("table", realTableStyle);
 
-    cssStyleLibraries.add(
-        "tdOutlook",
+    var tdOutlookStyle =
         mapOf(
             "vertical-align", getAttribute("vertical-align"),
-            "width", getWidthAsPixel()));
+            "width", getWidthAsPixel());
+    if (hasColumnGutter()) {
+      tdOutlookStyle.put("padding", getOutlookGutterPadding());
+    }
+    cssStyleLibraries.add("tdOutlook", tdOutlookStyle);
 
     var gutterStyle = new LinkedHashMap<>(tableStyle);
     gutterStyle.put("padding", getAttribute("padding"));
@@ -316,7 +522,11 @@ class MjmlComponentColumn extends BaseComponent.BodyComponent {
 
   @Override
   StringBuilder renderMjml(HtmlRenderer renderer) {
-    var classesName = new StringBuilder(getColumnClass()).append(" mj-outlook-group-fix");
+    var classesName = new StringBuilder(getColumnClass());
+    if (hasColumnGutter()) {
+      classesName.append(" ").append(getDesktopGutterClassName());
+    }
+    classesName.append(" mj-outlook-group-fix");
 
     if (hasAttribute("css-class")) {
       classesName.append(" ").append(getAttribute("css-class"));

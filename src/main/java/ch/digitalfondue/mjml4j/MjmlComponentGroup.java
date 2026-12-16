@@ -30,6 +30,11 @@ class MjmlComponentGroup extends BaseComponent.BodyComponent {
   }
 
   @Override
+  LocalContext getChildContext() {
+    return localContext.withIsInGroup(true).withDirection(getAttribute("direction"));
+  }
+
+  @Override
   void setupStyles(CssStyleLibraries cssStyleLibraries) {
     cssStyleLibraries.add(
         "div",
@@ -41,7 +46,7 @@ class MjmlComponentGroup extends BaseComponent.BodyComponent {
             "width", "100%",
             "direction", getAttribute("direction"),
             "vertical-align", getAttribute("vertical-align"),
-            "background-colour", getAttribute("background-colour")));
+            "background-color", getAttribute("background-color")));
 
     cssStyleLibraries.add(
         "tdOutlook",
@@ -52,36 +57,46 @@ class MjmlComponentGroup extends BaseComponent.BodyComponent {
 
   @Override
   CssBoxModel getBoxModel() {
-
     var parsedContextContainerWidth = CssUnitParser.parse(context.containerWidth);
 
-    if (hasParentComponent()) {
-      var parent = (BodyComponent) getParentComponent();
+    if (!hasParentComponent()) {
+      return new CssBoxModel(
+          parsedContextContainerWidth.value(), 0, 0, parsedContextContainerWidth.value());
+    }
 
-      var parentSectionColumnCount = getSectionColumnCount();
+    var parent = (BodyComponent) getParentComponent();
+    var parentContainerWidth = parent.getChildContainerWidth();
 
-      var sectionWidth = parent.cssBoxModel.boxWidth();
+    var paddings =
+        getShorthandAttributeValue("padding", "right")
+            + getShorthandAttributeValue("padding", "left");
+    var borders =
+        getShorthandBorderValue("border", "right") + getShorthandBorderValue("border", "left");
 
-      if (hasAttribute("width")) {
-        containerWidth = getAttribute("width");
-      } else {
-        containerWidth = doubleToString(sectionWidth / parentSectionColumnCount) + "px";
-      }
-
-      var parsedWidth = CssUnitParser.parse(containerWidth);
-
-      if (parsedWidth.isPercent()) {
-        parsedWidth = parsedWidth.withValue(sectionWidth * parsedWidth.value() / 100);
-      }
-      containerWidth = doubleToString(parsedWidth.value()) + "px";
-
-      var columnWidth = CssUnitParser.parse(this.containerWidth);
-
-      return new CssBoxModel(parsedWidth.value(), 0, 0, columnWidth.value());
+    containerWidth = getAttribute("width");
+    if (Utils.isNullOrWhiteSpace(containerWidth)) {
+      containerWidth = doubleToString(parentContainerWidth / getSectionColumnCount()) + "px";
     }
 
     return new CssBoxModel(
-        parsedContextContainerWidth.value(), 0, 0, parsedContextContainerWidth.value());
+        parentContainerWidth, borders, paddings, parentContainerWidth - paddings - borders);
+  }
+
+  @Override
+  double getChildContainerWidth() {
+    // the group width, without the horizontal paddings
+    var parsedWidth = CssUnitParser.parse(containerWidth);
+    if (parsedWidth.isPercent()) {
+      parsedWidth =
+          parsedWidth.withValue(
+              getContainerOuterWidth()
+                  * parsedWidth.valueFullPrecision()
+                  / 100); // already resolved in getBoxModel
+    }
+    var paddings =
+        getShorthandAttributeValue("padding", "right")
+            + getShorthandAttributeValue("padding", "left");
+    return parsedWidth.valueFullPrecision() - paddings;
   }
 
   private int getSectionColumnCount() {
@@ -106,38 +121,36 @@ class MjmlComponentGroup extends BaseComponent.BodyComponent {
 
   private String getWidthAsPixel() {
     var parsedWidth = getParsedWidth();
-    var parsedContainerWidth = CssUnitParser.parse(containerWidth);
 
     return parsedWidth.isPercent()
-        ? doubleToString(parsedContainerWidth.value() * parsedWidth.value() / 100) + "px"
-        : parsedWidth.toString();
+        ? doubleToString(getContainerOuterWidth() * parsedWidth.value() / 100) + "px"
+        : doubleToString(parsedWidth.valueFullPrecision()) + "px";
   }
 
   private String getColumnClass() {
     var parsedWidth = getParsedWidth();
-    var formattedClassNb = doubleToString(parsedWidth.value()).replace('.', '-');
+    // mjml truncate the width for the class name
+    var formattedClassNb = Long.toString((long) parsedWidth.valueFullPrecision());
 
     var className =
         parsedWidth.isPercent()
             ? "mj-column-per-" + formattedClassNb
             : "mj-column-px-" + formattedClassNb;
 
-    context.addMediaQuery(className, parsedWidth);
+    context.addMediaQuery(className, parsedWidth.withValue(parsedWidth.valueFullPrecision()));
     return className;
   }
 
   private String getElementWidth(String width) {
     if (Utils.isNullOrWhiteSpace(width)) {
-      var parsedContainerWidth = CssUnitParser.parse(containerWidth);
-      var columnWidth = parsedContainerWidth.value() / getSectionColumnCount();
-      return doubleToString(columnWidth) + "px";
+      return (long) getContainerOuterWidth() / getSectionColumnCount() + "px";
     }
 
     var parsedWidth = CssUnitParser.parse(width);
 
     return parsedWidth.isPercent()
-        ? doubleToString(getContainerInnerWidth() * parsedWidth.value() / 100) + "px"
-        : parsedWidth.toString();
+        ? doubleToString(100 * parsedWidth.valueFullPrecision() / getChildContainerWidth()) + "px"
+        : doubleToString(parsedWidth.valueFullPrecision()) + parsedWidth.unit();
   }
 
   @Override
@@ -161,10 +174,9 @@ class MjmlComponentGroup extends BaseComponent.BodyComponent {
                                 "vertical-align", component.getAttribute("vertical-align"),
                                 "width",
                                     getElementWidth(
-                                        component.hasAttribute("width")
-                                            ? component.getAttribute("width")
-                                            : ((MjmlComponentColumn) component)
-                                                .getWidthAsPixel()))))))
+                                        component instanceof MjmlComponentColumn column
+                                            ? column.getWidthAsPixel()
+                                            : component.getAttribute("width")))))))
             .append(" >\n");
         sb.append("<![endif]-->\n");
         sb.append(childContent);
@@ -192,11 +204,11 @@ class MjmlComponentGroup extends BaseComponent.BodyComponent {
             htmlAttributes(
                 mapOf(
                     "bgcolor",
-                        hasAttribute("background-color")
-                            ? getAttribute("background-color").equals("none")
-                                ? getAttribute("background-color")
-                                : null
-                            : null,
+                        // mjml does not render the bgcolor attribute when the
+                        // background-color is explicitly set to none
+                        "none".equals(getAttribute("background-color"))
+                            ? null
+                            : getAttribute("background-color"),
                     "border", "0",
                     "cellpadding", "0",
                     "cellspacing", "0",
@@ -212,6 +224,7 @@ class MjmlComponentGroup extends BaseComponent.BodyComponent {
 
   @Override
   String getInheritingAttribute(String attributeName) {
-    return "mobileWidth".equals(attributeName) ? "mobileWidth" : null;
+    // note: the attribute name is lowercased by the html parser
+    return "mobilewidth".equals(attributeName) ? "mobileWidth" : null;
   }
 }

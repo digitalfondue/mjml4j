@@ -1,8 +1,8 @@
 {
   "dependencies": {
-    "mjml": "4.18.0"
+    "mjml": "5.4.1"
   },
   "scripts": {
-    "build":"mjml data/**/*.mjml --config.beautify false -o data/compiled/"
+    "build": "mjml data/**/*.mjml --config.beautify false --config.allowIncludes true -o data/compiled/"
   }
 }

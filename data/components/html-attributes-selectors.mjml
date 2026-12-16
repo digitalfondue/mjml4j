@@ -1,0 +1,41 @@
+<mjml>
+  <mj-head>
+    <mj-html-attributes>
+      <mj-selector path="td">
+        <mj-html-attribute name="data-cell">1</mj-html-attribute>
+      </mj-selector>
+      <mj-selector path="a[href]">
+        <mj-html-attribute name="data-link">2</mj-html-attribute>
+        <mj-html-attribute name="rel">noopener</mj-html-attribute>
+      </mj-selector>
+      <mj-selector path=".section-a .text div">
+        <mj-html-attribute name="data-text">3</mj-html-attribute>
+      </mj-selector>
+      <mj-selector path="img">
+        <mj-html-attribute name="loading">lazy</mj-html-attribute>
+      </mj-selector>
+      <mj-selector path="table[role=presentation]">
+        <mj-html-attribute name="data-table">4</mj-html-attribute>
+      </mj-selector>
+    </mj-html-attributes>
+  </mj-head>
+  <mj-body>
+    <mj-section css-class="section-a">
+      <mj-column>
+        <mj-text css-class="text">some text</mj-text>
+        <mj-button href="https://example.com/">a button</mj-button>
+        <mj-image src="https://example.com/img.png" href="https://example.com/img" />
+      </mj-column>
+    </mj-section>
+    <mj-section>
+      <mj-column>
+        <mj-text>other text</mj-text>
+        <mj-table>
+          <tr>
+            <td>a cell</td>
+          </tr>
+        </mj-table>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

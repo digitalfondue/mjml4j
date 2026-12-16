@@ -1,0 +1,33 @@
+<mjml>
+  <mj-body>
+    <mj-wrapper background-url="https://example.com/wrapper.png" background-size="cover" background-repeat="no-repeat" background-position="center center" border="1px solid #000000" border-radius="8px" padding="10px">
+      <mj-section background-color="#eeeeee" padding="15px">
+        <mj-column>
+          <mj-text>section in a wrapper with a background</mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section background-color="#dddddd" full-width="full-width" padding="15px">
+        <mj-column>
+          <mj-text>full width section in a wrapper</mj-text>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-wrapper gap="20px" text-align="left">
+      <mj-section background-color="#cccccc">
+        <mj-column>
+          <mj-text>wrapper with gap, first section</mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-section background-color="#bbbbbb">
+        <mj-column>
+          <mj-text>wrapper with gap, second section</mj-text>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-section full-width="full-width" background-color="#aaaaaa" background-url="https://example.com/bg.png" background-size="cover">
+      <mj-column>
+        <mj-text>full width section with background</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

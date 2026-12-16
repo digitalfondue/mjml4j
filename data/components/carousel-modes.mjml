@@ -1,0 +1,19 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-carousel thumbnails="hidden" tb-width="60px" icon-width="30px">
+          <mj-carousel-image src="https://example.com/a.png" href="https://example.com/a" />
+          <mj-carousel-image src="https://example.com/b.png" alt="b alt" title="b title" />
+        </mj-carousel>
+        <mj-carousel thumbnails="supported" tb-width="80px" tb-border="1px solid #ff0000" tb-selected-border-color="#00ff00" tb-hover-border-color="#0000ff">
+          <mj-carousel-image src="https://example.com/c.png" thumbnails-src="https://example.com/c-thumb.png" />
+          <mj-carousel-image src="https://example.com/d.png" thumbnails-src="https://example.com/d-thumb.png" />
+        </mj-carousel>
+        <mj-carousel thumbnails="visible" align="left" border-radius="0px">
+          <mj-carousel-image src="https://example.com/e.png" />
+        </mj-carousel>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

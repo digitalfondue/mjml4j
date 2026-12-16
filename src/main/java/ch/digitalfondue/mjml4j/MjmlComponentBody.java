@@ -18,12 +18,21 @@ class MjmlComponentBody extends BaseComponent.BodyComponent {
     if (hasAttribute("background-color")) {
       context.backgroundColor = getAttribute("background-color");
     }
+
+    if (hasAttribute("id")) {
+      context.bodyId = getAttribute("id");
+    }
+
+    if (hasAttribute("css-class")) {
+      context.bodyCssClass = getAttribute("css-class");
+    }
   }
 
   private static final LinkedHashMap<String, AttributeValueType> ALLOWED_DEFAULT_ATTRIBUTES =
       mapOf(
           "width", of("600px", AttributeType.PIXELS),
-          "background-color", of(null, AttributeType.COLOR));
+          "background-color", of(null, AttributeType.COLOR),
+          "id", of(null));
 
   @Override
   LinkedHashMap<String, AttributeValueType> allowedAttributes() {
@@ -32,7 +41,9 @@ class MjmlComponentBody extends BaseComponent.BodyComponent {
 
   @Override
   void setupStyles(CssStyleLibraries cssStyleLibraries) {
-    cssStyleLibraries.add("div", mapOf("background-color", getAttribute("background-color")));
+    cssStyleLibraries.add(
+        "div",
+        mapOf("word-spacing", "normal", "background-color", getAttribute("background-color")));
   }
 
   @Override
@@ -43,7 +54,6 @@ class MjmlComponentBody extends BaseComponent.BodyComponent {
       divAttrs.put("aria-label", context.title);
     }
     divAttrs.put("aria-roledescription", "email");
-    divAttrs.put("class", getAttribute("class"));
     divAttrs.put("style", "div");
     divAttrs.put("role", "article");
     divAttrs.put("lang", context.language);

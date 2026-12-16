@@ -1,0 +1,35 @@
+<mjml>
+  <mj-body>
+    <mj-section
+      background-color="#123456"
+      background-url="https://example.com/bg.png"
+      background-repeat="no-repeat"
+      background-size="cover"
+      background-position="center center"
+      background-position-x="center"
+      background-position-y="top"
+      border="1px solid #ff0000"
+      border-bottom="1px dashed #00ff00"
+      border-left="1px dotted #0000ff"
+      border-radius="5px"
+      border-right="2px double #ffff00"
+      border-top="1px solid #ff00ff"
+      direction="ltr"
+      full-width="full-width"
+      gutter="10px"
+      padding="10px 20px 30px 40px"
+      padding-top="10px"
+      padding-bottom="10px"
+      padding-left="10px"
+      padding-right="10px"
+      text-align="left"
+      text-padding="1px 2px 3px 4px"
+    >
+      <mj-column>
+        <mj-text>
+          section content
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

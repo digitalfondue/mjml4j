@@ -17,7 +17,10 @@ class MjmlComponentSection extends BaseComponent.BodyComponent {
 
   @Override
   LocalContext getChildContext() {
-    return localContext.withGap(getAttribute("gap"));
+    return localContext
+        .withGap(getAttribute("gap"))
+        .withGutter(getAttribute("gutter"))
+        .withDirection(getAttribute("direction"));
   }
 
   private boolean hasBackground() {
@@ -55,6 +58,7 @@ class MjmlComponentSection extends BaseComponent.BodyComponent {
           entry("border-top", of(null)),
           entry("direction", of("ltr")),
           entry("full-width", of(null)),
+          entry("gutter", of(null)),
           entry("padding", of("20px 0")),
           entry("padding-top", of(null)),
           entry("padding-bottom", of(null)),
@@ -188,7 +192,7 @@ class MjmlComponentSection extends BaseComponent.BodyComponent {
         break;
       default:
         if (!backgroundPositionY.contains("%")) {
-          xPercent = "0%";
+          yPercent = "0%";
         }
         break;
     }
@@ -202,7 +206,7 @@ class MjmlComponentSection extends BaseComponent.BodyComponent {
     var backgroundRepeat = getAttribute("background-repeat");
     var isFullWidth = isFullWidth();
 
-    var xy = parseBackgroundPosition();
+    var xy = getBackgroundPosition();
     var xyPercent = getBackgroundPositionAsPercentage(xy.x, xy.y);
     var xPercent = xyPercent.x;
     var yPercent = xyPercent.y;
@@ -528,8 +532,8 @@ class MjmlComponentSection extends BaseComponent.BodyComponent {
 
       if (value1.equalsIgnoreCase("top")
           || value1.equalsIgnoreCase("bottom")
-          || (value1.equalsIgnoreCase("center") && value2.equalsIgnoreCase("left"))
-          || value2.equalsIgnoreCase("right")) {
+          || (value1.equalsIgnoreCase("center")
+              && (value2.equalsIgnoreCase("left") || value2.equalsIgnoreCase("right")))) {
         return new CssCoordinate(value2, value1);
       }
 

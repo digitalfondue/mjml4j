@@ -1,0 +1,15 @@
+<mjml>
+  <mj-body
+    width="200px"
+    background-color="#123456"
+    id="custom-id"
+  >
+    <mj-section>
+      <mj-column>
+        <mj-text>
+          body content
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

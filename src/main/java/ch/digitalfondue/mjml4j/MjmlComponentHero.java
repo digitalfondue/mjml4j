@@ -7,6 +7,7 @@ import static java.util.Map.entry;
 
 import ch.digitalfondue.mjml4j.AttributeValueType.AttributeType;
 import java.util.LinkedHashMap;
+import java.util.regex.Pattern;
 import org.w3c.dom.Element;
 
 class MjmlComponentHero extends BaseComponent.BodyComponent {
@@ -57,23 +58,61 @@ class MjmlComponentHero extends BaseComponent.BodyComponent {
     return res.toString();
   }
 
+  // the container width available for the children: the container width of the parent
+  private double getContainerWidth() {
+    return getContainerOuterWidth();
+  }
+
+  // same as above, but without the horizontal paddings of this component
+  private double getCurrentContainerWidth() {
+    var paddingSize =
+        getShorthandAttributeValue("padding", "left")
+            + getShorthandAttributeValue("padding", "right");
+    return getContainerWidth() - paddingSize;
+  }
+
+  private static final Pattern JS_PARSE_INTEGER = Pattern.compile("^\\s*([+-]?\\d+)");
+
+  // mjml uses parseInt(.., 10), which returns NaN for a missing or non numeric value
+  private static double jsParseInt(String value) {
+    if (value == null) {
+      return Double.NaN;
+    }
+    var matcher = JS_PARSE_INTEGER.matcher(value);
+    if (!matcher.find()) {
+      return Double.NaN;
+    }
+    return Double.parseDouble(matcher.group(1));
+  }
+
+  // mjml: Math.round(parseInt(background-height, 10) / parseInt(background-width, 10) * 100)
+  // when background-height/background-width are not set, parseInt returns NaN and mjml renders
+  // "NaN" in the output: we reproduce it as is, for output parity.
+  private String getBackgroundRatio() {
+    var ratio =
+        jsParseInt(getAttribute("background-height"))
+            / jsParseInt(getAttribute("background-width"))
+            * 100d;
+    if (Double.isNaN(ratio)) {
+      return "NaN";
+    }
+    if (Double.isInfinite(ratio)) {
+      return ratio > 0 ? "Infinity" : "-Infinity";
+    }
+    return Long.toString(Math.round(ratio));
+  }
+
   @Override
   void setupStyles(CssStyleLibraries cssStyleLibraries) {
-    var backgroundHeight = CssUnitParser.parse(getAttribute("background-height"));
-    var backgroundWidth = CssUnitParser.parse(getAttribute("background-width"));
-    var backgroundRatio = Math.round(backgroundHeight.value() / backgroundWidth.value() * 100d);
+    var backgroundRatio = getBackgroundRatio();
     var width =
         getElement().hasAttribute("background-width")
             ? getAttribute("background-width")
-            : Utils.doubleToString(getContainerInnerWidth()) + "px";
+            : Utils.doubleToString(getContainerWidth()) + "px";
 
     cssStyleLibraries.add(
         "div",
-        mapOf(
-            "margin",
-            "0 auto",
-            "max-width",
-            Utils.doubleToString(getContainerInnerWidth()) + "px"));
+        mapOf("margin", "0 auto", "max-width", Utils.doubleToString(getContainerWidth()) + "px"));
 
     cssStyleLibraries.add("table", mapOf("width", "100%"));
 
@@ -92,6 +131,7 @@ class MjmlComponentHero extends BaseComponent.BodyComponent {
             "background", getBackground(),
             "background-position", getAttribute("background-position"),
             "background-repeat", "no-repeat",
+            "border-radius", getAttribute("border-radius"),
             "padding", getAttribute("padding"),
             "padding-top", getAttribute("padding-top"),
             "padding-left", getAttribute("padding-left"),
@@ -100,7 +140,7 @@ class MjmlComponentHero extends BaseComponent.BodyComponent {
             "vertical-align", getAttribute("vertical-align")));
 
     cssStyleLibraries.add(
-        "outlook-table", mapOf("width", doubleToString(getContainerInnerWidth()) + "px"));
+        "outlook-table", mapOf("width", doubleToString(getContainerWidth()) + "px"));
 
     cssStyleLibraries.add(
         "outlook-td",
@@ -110,7 +150,7 @@ class MjmlComponentHero extends BaseComponent.BodyComponent {
             "mso-line-height-rule", "exactly"));
 
     cssStyleLibraries.add(
-        "outlook-inner-table", mapOf("width", doubleToString(getContainerInnerWidth()) + "px"));
+        "outlook-inner-table", mapOf("width", doubleToString(getCurrentContainerWidth()) + "px"));
 
     cssStyleLibraries.add(
         "outlook-image",
@@ -145,7 +185,12 @@ class MjmlComponentHero extends BaseComponent.BodyComponent {
             "background-color", getAttribute("inner-background-color"),
             "float", getAttribute("align"),
             "margin", "0px auto",
-            "width", getAttribute("width")));
+            "width", getAttribute("width"),
+            "padding", getAttribute("inner-padding"),
+            "padding-top", getAttribute("inner-padding-top"),
+            "padding-left", getAttribute("inner-padding-left"),
+            "padding-right", getAttribute("inner-padding-right"),
+            "padding-bottom", getAttribute("inner-padding-bottom")));
   }
 
   @Override
@@ -197,7 +242,7 @@ class MjmlComponentHero extends BaseComponent.BodyComponent {
                     "cellpadding", "0",
                     "cellspacing", "0",
                     "style", "outlook-inner-table",
-                    "width", doubleToString(getContainerInnerWidth()))))
+                    "width", doubleToString(getCurrentContainerWidth()))))
         .append(" >");
     res.append("<tr>");
     res.append("<td ").append(htmlAttributes(mapOf("style", "outlook-inner-td"))).append(">");
@@ -266,9 +311,6 @@ class MjmlComponentHero extends BaseComponent.BodyComponent {
       var paddingTop = getShorthandAttributeValue("padding", "top");
       var paddingBottom = getShorthandAttributeValue("padding", "bottom");
       var height = heightCss.value();
-      if (heightCss.isPercent()) {
-        height = getContainerInnerWidth() / 100 * height;
-      }
       height -= paddingTop + paddingBottom;
       renderer.openTag(
           "td",
@@ -297,7 +339,7 @@ class MjmlComponentHero extends BaseComponent.BodyComponent {
                     "cellspacing", "0",
                     "role", "presentation",
                     "style", "outlook-table",
-                    "width", doubleToString(getContainerInnerWidth()))))
+                    "width", doubleToString(getContainerWidth()))))
         .append(" >");
     res.append("<tr>");
     res.append("<td ").append(htmlAttributes(mapOf("style", "outlook-td"))).append(">");

@@ -1,0 +1,25 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-carousel>
+          <mj-carousel-image
+            alt="alt text"
+            href="https://example.com/target"
+            rel="noopener"
+            target="_blank"
+            title="custom title"
+            src="https://example.com/img.png"
+            thumbnails-src="https://example.com/thumb.png"
+            border-radius="5px"
+            tb-border="1px solid #cccccc"
+            tb-border-radius="4px"
+          />
+          <mj-carousel-image
+            src="https://example.com/2.png"
+          />
+        </mj-carousel>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

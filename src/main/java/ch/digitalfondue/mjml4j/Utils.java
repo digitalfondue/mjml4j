@@ -249,6 +249,11 @@ class Utils {
     return d == (long) d ? Long.toString((long) d) : Double.toString(d);
   }
 
+  // mjml round the value to 6 decimals, see MjColumn.normalizeUnitValue
+  static String normalizeUnitValue(double value) {
+    return doubleToString(Double.parseDouble(String.format(Locale.ROOT, "%.6f", value)));
+  }
+
   private static final String startConditionalTag = "<!--[if mso | IE]>";
   private static final String startMsoConditionalTag = "<!--[if mso]>";
   private static final String endConditionalTag = "<![endif]-->";

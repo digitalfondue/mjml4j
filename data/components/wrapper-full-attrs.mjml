@@ -1,0 +1,15 @@
+<mjml>
+  <mj-body>
+    <mj-wrapper
+      gap="15px"
+    >
+      <mj-section>
+        <mj-column>
+          <mj-text>
+            wrapper content
+          </mj-text>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+  </mj-body>
+</mjml>

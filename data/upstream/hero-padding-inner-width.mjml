@@ -1,0 +1,28 @@
+<mjml>
+  <mj-body>
+    <mj-hero mode="fixed-height" height="200px" background-width="600px" background-height="200px" padding="0">
+      <mj-text>hero content, padding 0</mj-text>
+    </mj-hero>
+    <mj-hero mode="fixed-height" height="200px" background-width="600px" background-height="200px" padding="0 20px">
+      <mj-text>hero content, padding 0 20px</mj-text>
+    </mj-hero>
+    <mj-hero mode="fixed-height" height="200px" background-width="600px" background-height="200px" padding="0 10px 0 30px">
+      <mj-text>hero content, padding 0 10px 0 30px</mj-text>
+    </mj-hero>
+    <mj-hero mode="fixed-height" height="200px" background-width="600px" background-height="200px" padding="20px">
+      <mj-text>hero content, padding 20px</mj-text>
+    </mj-hero>
+    <mj-hero mode="fixed-height" height="200px" background-width="600px" background-height="200px" padding="0 50px 0 50px">
+      <mj-text>hero content, padding 0 50px 0 50px</mj-text>
+    </mj-hero>
+    <mj-hero mode="fixed-height" height="200px" background-width="600px" background-height="200px" padding-left="30px" padding-right="10px">
+      <mj-text>hero content, padding-left 30px padding-right 10px</mj-text>
+    </mj-hero>
+    <mj-hero mode="fixed-height" height="200px" background-width="600px" background-height="200px" padding="20px" padding-left="30px" padding-right="10px">
+      <mj-text>hero content, directional padding wins over shorthand</mj-text>
+    </mj-hero>
+    <mj-hero mode="fixed-height" height="200px" background-width="600px" background-height="200px" padding="0 400px">
+      <mj-text>hero content, horizontal padding larger than the container</mj-text>
+    </mj-hero>
+  </mj-body>
+</mjml>

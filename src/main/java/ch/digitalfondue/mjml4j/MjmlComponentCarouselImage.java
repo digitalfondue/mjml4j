@@ -34,7 +34,7 @@ class MjmlComponentCarouselImage extends BaseComponent.BodyComponent {
         mapOf(
             "border-radius", getAttribute("border-radius"),
             "display", "block",
-            "width", doubleToString(getContainerOuterWidth()) + "px",
+            "width", doubleToString(getCarouselContainerWidth()) + "px",
             "max-width", "100%",
             "height", "auto"));
     cssStyleLibraries.add("images_firstImageDiv", mapOf());
@@ -165,6 +165,16 @@ class MjmlComponentCarouselImage extends BaseComponent.BodyComponent {
     return res;
   }
 
+  // mjml uses the container width that the carousel received: the paddings of the carousel
+  // are not subtracted (see MjCarousel#getChildContext in mjml).
+  private double getCarouselContainerWidth() {
+    if (hasParentComponent()
+        && getParentComponent() instanceof BaseComponent.BodyComponent parent) {
+      return parent.getContainerOuterWidth();
+    }
+    return CssUnitParser.parse(context.containerWidth).value();
+  }
+
   @Override
   StringBuilder renderMjml(HtmlRenderer renderer) {
     var res = new StringBuilder();
@@ -182,8 +192,7 @@ class MjmlComponentCarouselImage extends BaseComponent.BodyComponent {
                         "src", getAttribute("src"),
                         "alt", getAttribute("alt"),
                         "style", "images_img",
-                        "width",
-                            doubleToString(getContainerOuterWidth()), // this.context.containerWidth
+                        "width", doubleToString(getCarouselContainerWidth()),
                         "border", "0")),
                 res);
 

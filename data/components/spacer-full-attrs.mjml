@@ -1,0 +1,22 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-spacer
+          border="1px solid #ff0000"
+          border-bottom="1px dashed #00ff00"
+          border-left="1px dotted #0000ff"
+          border-right="2px double #ffff00"
+          border-top="1px solid #ff00ff"
+          container-background-color="#123456"
+          padding-bottom="10px"
+          padding-left="10px"
+          padding-right="10px"
+          padding-top="10px"
+          padding="10px 20px 30px 40px"
+          height="10px"
+        />
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

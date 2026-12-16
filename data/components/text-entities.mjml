@@ -1,0 +1,20 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-text>&amp; &lt; &gt; &quot; &#39; &nbsp; &copy; &#8364; &#x2764;</mj-text>
+        <mj-text>a &lt;b&gt; bold-like &amp;amp; escaped</mj-text>
+        <mj-button href="https://example.com/?a=1&amp;b=2">query string &amp; more</mj-button>
+        <mj-button href="https://example.com/?a=1&b=2">unescaped ampersand in href</mj-button>
+        <mj-text>unicode: ✓ ♥ → ü ç 中文 🎉</mj-text>
+        <mj-table>
+          <tr>
+            <td>a &lt; b</td>
+            <td>c &amp; d</td>
+            <td>&quot;quoted&quot;</td>
+          </tr>
+        </mj-table>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>
