@@ -1,0 +1,18 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-group
+        background-color="#123456"
+        direction="ltr"
+        vertical-align="top"
+        width="200px"
+      >
+        <mj-column>
+          <mj-text>
+            group content
+          </mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+  </mj-body>
+</mjml>

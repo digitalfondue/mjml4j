@@ -1,0 +1,31 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-table
+          align="left"
+          border="1px solid #ff0000"
+          cellpadding="3"
+          cellspacing="3"
+          container-background-color="#123456"
+          color="#654321"
+          font-family="Georgia, serif"
+          font-size="14px"
+          font-weight="bold"
+          line-height="150%"
+          padding-bottom="10px"
+          padding-left="10px"
+          padding-right="10px"
+          padding-top="10px"
+          padding="10px 20px 30px 40px"
+          role="none"
+          table-layout="auto"
+          vertical-align="top"
+          width="200px"
+        >
+          <tr><td>cell 1</td><td>cell 2</td></tr>
+        </mj-table>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

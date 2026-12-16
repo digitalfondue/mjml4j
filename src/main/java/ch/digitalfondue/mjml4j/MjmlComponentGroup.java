@@ -46,7 +46,7 @@ class MjmlComponentGroup extends BaseComponent.BodyComponent {
             "width", "100%",
             "direction", getAttribute("direction"),
             "vertical-align", getAttribute("vertical-align"),
-            "background-colour", getAttribute("background-colour")));
+            "background-color", getAttribute("background-color")));
 
     cssStyleLibraries.add(
         "tdOutlook",
@@ -204,11 +204,11 @@ class MjmlComponentGroup extends BaseComponent.BodyComponent {
             htmlAttributes(
                 mapOf(
                     "bgcolor",
-                        hasAttribute("background-color")
-                            ? getAttribute("background-color").equals("none")
-                                ? getAttribute("background-color")
-                                : null
-                            : null,
+                        // mjml does not render the bgcolor attribute when the
+                        // background-color is explicitly set to none
+                        "none".equals(getAttribute("background-color"))
+                            ? null
+                            : getAttribute("background-color"),
                     "border", "0",
                     "cellpadding", "0",
                     "cellspacing", "0",

@@ -1,0 +1,45 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-button
+          align="left"
+          background-color="#123456"
+          border-bottom="1px dashed #00ff00"
+          border-left="1px dotted #0000ff"
+          border-radius="5px"
+          border-right="2px double #ffff00"
+          border-top="1px solid #ff00ff"
+          border="1px solid #ff0000"
+          color="#654321"
+          container-background-color="#123456"
+          font-family="Georgia, serif"
+          font-size="14px"
+          font-style="italic"
+          font-weight="bold"
+          height="10px"
+          href="https://example.com/target"
+          name="custom-name"
+          title="custom title"
+          inner-padding="10px 20px 30px 40px"
+          letter-spacing="-1px"
+          line-height="150%"
+          padding-bottom="10px"
+          padding-left="10px"
+          padding-right="10px"
+          padding-top="10px"
+          padding="10px 20px 30px 40px"
+          rel="noopener"
+          target="_blank"
+          text-decoration="underline"
+          text-transform="uppercase"
+          vertical-align="top"
+          text-align="left"
+          width="200px"
+        >
+          Button content
+        </mj-button>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

@@ -192,7 +192,7 @@ class MjmlComponentSection extends BaseComponent.BodyComponent {
         break;
       default:
         if (!backgroundPositionY.contains("%")) {
-          xPercent = "0%";
+          yPercent = "0%";
         }
         break;
     }
@@ -206,7 +206,7 @@ class MjmlComponentSection extends BaseComponent.BodyComponent {
     var backgroundRepeat = getAttribute("background-repeat");
     var isFullWidth = isFullWidth();
 
-    var xy = parseBackgroundPosition();
+    var xy = getBackgroundPosition();
     var xyPercent = getBackgroundPositionAsPercentage(xy.x, xy.y);
     var xPercent = xyPercent.x;
     var yPercent = xyPercent.y;
@@ -532,8 +532,8 @@ class MjmlComponentSection extends BaseComponent.BodyComponent {
 
       if (value1.equalsIgnoreCase("top")
           || value1.equalsIgnoreCase("bottom")
-          || (value1.equalsIgnoreCase("center") && value2.equalsIgnoreCase("left"))
-          || value2.equalsIgnoreCase("right")) {
+          || (value1.equalsIgnoreCase("center")
+              && (value2.equalsIgnoreCase("left") || value2.equalsIgnoreCase("right")))) {
         return new CssCoordinate(value2, value1);
       }
 

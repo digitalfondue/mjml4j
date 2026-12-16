@@ -1,0 +1,34 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-carousel
+          align="left"
+          border-radius="5px"
+          container-background-color="#123456"
+          icon-width="30px"
+          left-icon="https://example.com/left.png"
+          padding="10px 20px 30px 40px"
+          padding-top="10px"
+          padding-bottom="10px"
+          padding-left="10px"
+          padding-right="10px"
+          right-icon="https://example.com/right.png"
+          thumbnails="visible"
+          tb-border="1px solid #cccccc"
+          tb-border-radius="4px"
+          tb-hover-border-color="#123456"
+          tb-selected-border-color="#123456"
+          tb-width="120px"
+        >
+          <mj-carousel-image
+            src="https://example.com/1.png"
+          />
+          <mj-carousel-image
+            src="https://example.com/2.png"
+          />
+        </mj-carousel>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

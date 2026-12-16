@@ -1,0 +1,37 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-accordion>
+          <mj-accordion-element>
+            <mj-accordion-title
+              background-color="#123456"
+              color="#654321"
+              font-size="14px"
+              font-family="Georgia, serif"
+              font-weight="bold"
+              padding-bottom="10px"
+              padding-left="10px"
+              padding-right="10px"
+              padding-top="10px"
+              padding="10px 20px 30px 40px"
+            >
+              Title
+            </mj-accordion-title>
+            <mj-accordion-text>
+              Text
+            </mj-accordion-text>
+          </mj-accordion-element>
+          <mj-accordion-element>
+            <mj-accordion-title>
+              Title 2
+            </mj-accordion-title>
+            <mj-accordion-text>
+              Text
+            </mj-accordion-text>
+          </mj-accordion-element>
+        </mj-accordion>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

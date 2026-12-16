@@ -1,0 +1,37 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-navbar>
+          <mj-navbar-link
+            color="#654321"
+            font-family="Georgia, serif"
+            font-size="14px"
+            font-style="italic"
+            font-weight="bold"
+            href="https://example.com/target"
+            name="custom-name"
+            target="_blank"
+            rel="noopener"
+            letter-spacing="-1px"
+            line-height="150%"
+            padding-bottom="10px"
+            padding-left="10px"
+            padding-right="10px"
+            padding-top="10px"
+            padding="10px 20px 30px 40px"
+            text-decoration="underline"
+            text-transform="uppercase"
+          >
+            Link 1
+          </mj-navbar-link>
+          <mj-navbar-link
+            href="https://example.com/2"
+          >
+            Link 2
+          </mj-navbar-link>
+        </mj-navbar>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

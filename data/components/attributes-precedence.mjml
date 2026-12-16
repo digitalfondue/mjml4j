@@ -1,0 +1,34 @@
+<mjml>
+  <mj-head>
+    <mj-attributes>
+      <mj-all font-family="Arial, sans-serif" padding="0" />
+      <mj-text color="#111111" font-size="13px" line-height="18px" />
+      <mj-class name="first" color="#aa0000" font-size="20px" />
+      <mj-class name="second" color="#0000aa" font-weight="bold" />
+      <mj-button background-color="#000000" border-radius="0px" />
+      <mj-image padding="5px" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-text>from mj-all and mj-text</mj-text>
+        <mj-text mj-class="first">first class</mj-text>
+        <mj-text mj-class="second">second class</mj-text>
+        <mj-text mj-class="first second">first then second: second wins</mj-text>
+        <mj-text mj-class="second first">second then first: first wins</mj-text>
+        <mj-text mj-class="first" color="#00aa00">inline attribute wins over mj-class</mj-text>
+        <mj-text mj-class="first" font-size="9px" padding="10px">inline font-size and padding</mj-text>
+        <mj-button>button defaults from mj-attributes</mj-button>
+        <mj-button background-color="#ff0000" border-radius="8px">inline overrides</mj-button>
+        <mj-image src="https://example.com/img.png" />
+        <mj-image src="https://example.com/img.png" padding="20px" />
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#eeeeee" padding="10px">
+      <mj-column>
+        <mj-text>section defaults from mj-all padding 0</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

@@ -1,0 +1,156 @@
+<mjml>
+  <mj-body>
+    <!-- mj-button -->
+    <mj-section>
+      <mj-column>
+        <mj-button border-radius="10px">Button 10px</mj-button>
+        <mj-button border-radius="10% 20%">Button 10% 20%</mj-button>
+        <mj-button border-radius="10px 20px 30px">Button 10px 20px 30px</mj-button>
+        <mj-button border-radius="10px 20% 30px 40%">Button 10px 20% 30px 40%</mj-button>
+        <mj-button border-radius="100px 50px 100px 50px / 50px 50px 50px 50px">Button with slash</mj-button>
+      </mj-column>
+    </mj-section>
+
+    <!-- mj-image -->
+    <mj-section>
+      <mj-column>
+        <mj-image src="https://example.com/img.png" border-radius="10px" />
+        <mj-image src="https://example.com/img.png" border-radius="10% 20%" />
+        <mj-image src="https://example.com/img.png" border-radius="10px 20px 30px" />
+        <mj-image src="https://example.com/img.png" border-radius="10px 20% 30px 40%" />
+        <mj-image src="https://example.com/img.png" border-radius="100px 50px 100px 50px / 50px 50px 50px 50px" />
+      </mj-column>
+    </mj-section>
+
+    <!-- mj-hero -->
+    <mj-hero border-radius="10px" background-color="#eee">
+      <mj-text>Hero 10px</mj-text>
+    </mj-hero>
+    <mj-hero border-radius="10% 20%" background-color="#eee">
+      <mj-text>Hero 10% 20%</mj-text>
+    </mj-hero>
+    <mj-hero border-radius="10px 20px 30px" background-color="#eee">
+      <mj-text>Hero 10px 20px 30px</mj-text>
+    </mj-hero>
+    <mj-hero border-radius="10px 20% 30px 40%" background-color="#eee">
+      <mj-text>Hero 10px 20% 30px 40%</mj-text>
+    </mj-hero>
+    <mj-hero border-radius="100px 50px 100px 50px / 50px 50px 50px 50px" background-color="#eee">
+      <mj-text>Hero with slash</mj-text>
+    </mj-hero>
+
+    <!-- mj-section and mj-column -->
+    <mj-section border-radius="10px">
+      <mj-column border-radius="10px" padding="20px">
+        <mj-text>Section/Column 10px</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section border-radius="10% 20%">
+      <mj-column border-radius="10% 20%" padding="20px">
+        <mj-text>Section/Column 10% 20%</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section border-radius="10px 20px 30px">
+      <mj-column border-radius="10px 20px 30px" padding="20px">
+        <mj-text>Section/Column 10px 20px 30px</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section border-radius="10px 20% 30px 40%">
+      <mj-column border-radius="10px 20% 30px 40%" padding="20px">
+        <mj-text>Section/Column 10px 20% 30px 40%</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section border-radius="100px 50px 100px 50px / 50px 50px 50px 50px">
+      <mj-column border-radius="100px 50px 100px 50px / 50px 50px 50px 50px" padding="20px">
+        <mj-text>Section/Column with slash</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- mj-column inner-border-radius -->
+    <mj-section>
+      <mj-column border-radius="0px" inner-border-radius="10px" padding="20px">
+        <mj-text>Column inner 10px</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section>
+      <mj-column border-radius="0px" inner-border-radius="10% 20%" padding="20px">
+        <mj-text>Column inner 10% 20%</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section>
+      <mj-column border-radius="0px" inner-border-radius="10px 20px 30px" padding="20px">
+        <mj-text>Column inner 10px 20px 30px</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section>
+      <mj-column border-radius="0px" inner-border-radius="10px 20% 30px 40%" padding="20px">
+        <mj-text>Column inner 10px 20% 30px 40%</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section>
+      <mj-column border-radius="0px" inner-border-radius="100px 50px 100px 50px / 50px 50px 50px 50px" padding="20px">
+        <mj-text>Column inner with slash</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- mj-social and mj-social-element -->
+    <mj-section>
+      <mj-column>
+        <mj-social border-radius="10px">
+          <mj-social-element name="facebook" href="#" border-radius="10px">FB</mj-social-element>
+        </mj-social>
+        <mj-social border-radius="10% 20%">
+          <mj-social-element name="facebook" href="#" border-radius="10% 20%">FB</mj-social-element>
+        </mj-social>
+        <mj-social border-radius="10px 20px 30px">
+          <mj-social-element name="facebook" href="#" border-radius="10px 20px 30px">FB</mj-social-element>
+        </mj-social>
+        <mj-social border-radius="10px 20% 30px 40%">
+          <mj-social-element name="facebook" href="#" border-radius="10px 20% 30px 40%">FB</mj-social-element>
+        </mj-social>
+        <mj-social border-radius="100px 50px 100px 50px / 50px 50px 50px 50px">
+          <mj-social-element name="facebook" href="#" border-radius="100px 50px 100px 50px / 50px 50px 50px 50px">FB</mj-social-element>
+        </mj-social>
+      </mj-column>
+    </mj-section>
+
+    <!-- mj-carousel and mj-carousel-image -->
+    <mj-section>
+      <mj-column>
+        <mj-carousel border-radius="10px">
+          <mj-carousel-image src="https://example.com/img1.png" border-radius="10px" />
+          <mj-carousel-image src="https://example.com/img2.png" border-radius="10px" />
+        </mj-carousel>
+        <mj-carousel border-radius="10% 20%">
+          <mj-carousel-image src="https://example.com/img1.png" border-radius="10% 20%" />
+          <mj-carousel-image src="https://example.com/img2.png" border-radius="10% 20%" />
+        </mj-carousel>
+        <mj-carousel border-radius="10px 20px 30px">
+          <mj-carousel-image src="https://example.com/img1.png" border-radius="10px 20px 30px" />
+          <mj-carousel-image src="https://example.com/img2.png" border-radius="10px 20px 30px" />
+        </mj-carousel>
+        <mj-carousel border-radius="10px 20% 30px 40%">
+          <mj-carousel-image src="https://example.com/img1.png" border-radius="10px 20% 30px 40%" />
+          <mj-carousel-image src="https://example.com/img2.png" border-radius="10px 20% 30px 40%" />
+        </mj-carousel>
+        <mj-carousel border-radius="100px 50px 100px 50px / 50px 50px 50px 50px">
+          <mj-carousel-image src="https://example.com/img1.png" border-radius="100px 50px 100px 50px / 50px 50px 50px 50px" />
+          <mj-carousel-image src="https://example.com/img2.png" border-radius="100px 50px 100px 50px / 50px 50px 50px 50px" />
+        </mj-carousel>
+      </mj-column>
+    </mj-section>
+
+    <!-- mj-carousel-image tb-border-radius -->
+    <mj-section>
+      <mj-column>
+        <mj-carousel>
+          <mj-carousel-image src="https://example.com/img1.png" tb-border-radius="10px" />
+          <mj-carousel-image src="https://example.com/img1.png" tb-border-radius="10% 20%" />
+          <mj-carousel-image src="https://example.com/img1.png" tb-border-radius="10px 20px 30px" />
+          <mj-carousel-image src="https://example.com/img1.png" tb-border-radius="10px 20% 30px 40%" />
+          <mj-carousel-image src="https://example.com/img1.png" tb-border-radius="100px 50px 100px 50px / 50px 50px 50px 50px" />
+        </mj-carousel>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

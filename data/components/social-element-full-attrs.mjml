@@ -1,0 +1,47 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-social>
+          <mj-social-element
+            align="left"
+            icon-position="left"
+            background-color="#123456"
+            color="#654321"
+            border="1px solid #ff0000"
+            border-radius="5px"
+            font-family="Georgia, serif"
+            font-size="14px"
+            font-style="italic"
+            font-weight="bold"
+            href="https://example.com/target"
+            icon-size="30px"
+            icon-height="30px"
+            icon-padding="1px 2px 3px 4px"
+            line-height="150%"
+            name="custom-name"
+            padding-bottom="10px"
+            padding-left="10px"
+            padding-right="10px"
+            padding-top="10px"
+            padding="10px 20px 30px 40px"
+            text-padding="1px 2px 3px 4px"
+            rel="noopener"
+            src="https://example.com/img.png"
+            srcset="https://example.com/img.png 1x, https://example.com/img2x.png 2x"
+            sizes="100px"
+            alt="alt text"
+            title="custom title"
+            target="_blank"
+            text-decoration="underline"
+            vertical-align="top"
+          />
+          <mj-social-element
+            name="twitter"
+            href="https://example.com/2"
+          />
+        </mj-social>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

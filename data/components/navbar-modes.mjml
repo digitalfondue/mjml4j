@@ -1,0 +1,26 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-navbar base-url="https://example.com" hamburger="hamburger" ico-color="#ff0000" ico-font-size="20px" ico-open="&#9776;" ico-close="&#8855;" ico-padding="5px" ico-align="center">
+          <mj-navbar-link href="/one" color="#000000" font-size="14px" padding="10px 15px" text-transform="uppercase" letter-spacing="1px">One</mj-navbar-link>
+          <mj-navbar-link href="/two" color="#111111" font-weight="bold">Two</mj-navbar-link>
+          <mj-navbar-link href="https://example.com/three" target="_self" rel="noopener">Three</mj-navbar-link>
+        </mj-navbar>
+      </mj-column>
+    </mj-section>
+    <mj-section>
+      <mj-column>
+        <mj-navbar align="left">
+          <mj-navbar-link href="/a">A</mj-navbar-link>
+        </mj-navbar>
+      </mj-column>
+      <mj-column>
+        <mj-navbar align="right" ico-font-size="10px">
+          <mj-navbar-link href="/b">B</mj-navbar-link>
+          <mj-navbar-link href="/c">C</mj-navbar-link>
+        </mj-navbar>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

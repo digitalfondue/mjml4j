@@ -1,0 +1,30 @@
+<mjml>
+  <mj-body>
+    <mj-hero
+      mode="horizontal"
+      height="10px"
+      background-url="https://example.com/bg.png"
+      background-width="600px"
+      background-height="200px"
+      background-position="center center"
+      border-radius="5px"
+      inner-background-color="#dddddd"
+      inner-padding="10px 20px 30px 40px"
+      inner-padding-top="10px"
+      inner-padding-left="10px"
+      inner-padding-right="10px"
+      inner-padding-bottom="10px"
+      padding="10px 20px 30px 40px"
+      padding-bottom="10px"
+      padding-left="10px"
+      padding-right="10px"
+      padding-top="10px"
+      background-color="#123456"
+      vertical-align="top"
+    >
+      <mj-text>
+        hero content
+      </mj-text>
+    </mj-hero>
+  </mj-body>
+</mjml>

@@ -1,0 +1,90 @@
+<mjml>
+  <mj-head>
+    <mj-title>Kitchen sink</mj-title>
+    <mj-preview>Everything at once</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Helvetica, Arial, sans-serif" />
+      <mj-text color="#333333" font-size="14px" />
+      <mj-class name="heading" font-size="22px" font-weight="bold" color="#000000" />
+    </mj-attributes>
+    <mj-style>
+      .highlight { background-color: #ffff00; }
+    </mj-style>
+  </mj-head>
+  <mj-body background-color="#f4f4f4" width="700px">
+    <mj-section background-color="#ffffff" padding="0" full-width="full-width">
+      <mj-column>
+        <mj-image src="https://example.com/logo.png" width="120px" alt="logo" href="https://example.com/" padding="10px 0" />
+      </mj-column>
+    </mj-section>
+    <mj-section background-url="https://example.com/header.png" background-size="cover" background-repeat="no-repeat" background-position="center center" padding="40px 20px">
+      <mj-column>
+        <mj-text mj-class="heading" color="#ffffff">A kitchen sink template</mj-text>
+        <mj-text color="#ffffff">with a lot of components combined</mj-text>
+        <mj-button href="https://example.com/" background-color="#ff0000" border-radius="20px">Call to action</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff">
+      <mj-group>
+        <mj-column width="50%">
+          <mj-image src="https://example.com/one.png" alt="one" />
+          <mj-text mj-class="heading">First</mj-text>
+          <mj-text>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</mj-text>
+          <mj-divider border-width="1px" border-color="#cccccc" width="80%" />
+          <mj-table>
+            <tr>
+              <td>key</td>
+              <td>value</td>
+            </tr>
+          </mj-table>
+          <mj-spacer height="10px" />
+        </mj-column>
+        <mj-column width="50%">
+          <mj-image src="https://example.com/two.png" alt="two" />
+          <mj-text mj-class="heading" css-class="highlight">Second</mj-text>
+          <mj-text>Sed do eiusmod tempor incididunt ut labore et dolore.</mj-text>
+          <mj-social mode="horizontal" icon-size="20px">
+            <mj-social-element name="facebook" href="https://example.com/fb" />
+            <mj-social-element name="twitter" href="https://example.com/tw" />
+          </mj-social>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-hero mode="fixed-height" height="200px" background-url="https://example.com/hero.png" background-width="700px" background-height="200px" background-color="#000000" vertical-align="middle">
+      <mj-text color="#ffffff" align="center">hero content</mj-text>
+      <mj-button background-color="#ffffff" color="#000000">Hero button</mj-button>
+    </mj-hero>
+    <mj-wrapper background-color="#eeeeee" padding="10px" border-radius="6px">
+      <mj-section background-color="#ffffff">
+        <mj-column>
+          <mj-accordion>
+            <mj-accordion-element>
+              <mj-accordion-title>Question 1</mj-accordion-title>
+              <mj-accordion-text>Answer 1</mj-accordion-text>
+            </mj-accordion-element>
+            <mj-accordion-element>
+              <mj-accordion-title>Question 2</mj-accordion-title>
+              <mj-accordion-text>Answer 2</mj-accordion-text>
+            </mj-accordion-element>
+          </mj-accordion>
+          <mj-carousel>
+            <mj-carousel-image src="https://example.com/slide1.png" />
+            <mj-carousel-image src="https://example.com/slide2.png" />
+          </mj-carousel>
+          <mj-navbar base-url="https://example.com">
+            <mj-navbar-link href="/one">One</mj-navbar-link>
+            <mj-navbar-link href="/two">Two</mj-navbar-link>
+          </mj-navbar>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-section background-color="#333333" padding="20px">
+      <mj-column>
+        <mj-text color="#ffffff" align="center" font-size="12px">Footer with raw content</mj-text>
+        <mj-raw>
+          <div style="text-align:center;color:#ffffff;font-size:11px;">unsubscribe</div>
+        </mj-raw>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

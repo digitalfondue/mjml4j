@@ -1,0 +1,39 @@
+<mjml>
+  <mj-body>
+    <mj-section background-url="https://example.com/bg.png" background-repeat="no-repeat" background-size="cover" background-position="center center" background-position-y="top">
+      <mj-column>
+        <mj-text>background-position-y wins</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-url="https://example.com/bg.png" background-repeat="no-repeat" background-size="cover" background-position="center left">
+      <mj-column>
+        <mj-text>background-position center left</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-url="https://example.com/bg.png" background-repeat="no-repeat" background-size="cover" background-position="center right">
+      <mj-column>
+        <mj-text>background-position center right</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-url="https://example.com/bg.png" background-repeat="no-repeat" background-size="cover" background-position="bottom left">
+      <mj-column>
+        <mj-text>background-position bottom left</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-url="https://example.com/bg.png" background-repeat="no-repeat" background-size="cover" background-position="30% 70%">
+      <mj-column>
+        <mj-text>background-position in percent</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-url="https://example.com/bg.png" background-repeat="no-repeat" background-size="cover" background-position-y="10px">
+      <mj-column>
+        <mj-text>background-position-y not a keyword and not a percentage</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-url="https://example.com/bg.png" background-repeat="repeat" background-size="auto" background-position="top right">
+      <mj-column>
+        <mj-text>background repeat and auto size</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

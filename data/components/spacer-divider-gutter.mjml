@@ -1,0 +1,35 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-divider border-color="#ff0000" border-style="dashed" border-width="2px" width="80%" padding="5px 10px" align="left" />
+        <mj-divider border-color="#00ff00" border-style="dotted" border-width="1px" width="50px" container-background-color="#eeeeee" />
+        <mj-divider />
+        <mj-spacer height="20px" />
+        <mj-spacer height="10%" />
+        <mj-spacer />
+      </mj-column>
+    </mj-section>
+    <mj-section>
+      <mj-group gutter="4%">
+        <mj-column width="120px">
+          <mj-text>group gutter with px column</mj-text>
+        </mj-column>
+        <mj-column width="40%">
+          <mj-text>group gutter with % column</mj-text>
+        </mj-column>
+        <mj-column>
+          <mj-text>auto column</mj-text>
+        </mj-column>
+      </mj-group>
+    </mj-section>
+    <mj-section gutter="12px">
+      <mj-column>
+        <mj-text>section gutter px, first</mj-text>
+      </mj-column>
+      <mj-column>
+        <mj-text>section gutter px, second</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

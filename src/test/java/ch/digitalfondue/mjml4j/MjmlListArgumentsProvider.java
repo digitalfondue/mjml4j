@@ -17,6 +17,7 @@ public class MjmlListArgumentsProvider extends AnnotationBasedArgumentsProvider<
       return Files.list(Path.of("data", annotation.value()))
           .filter(p -> p.toString().endsWith(".mjml"))
           .map(p -> p.getFileName().toString().replace(".mjml", ""))
+          .sorted()
           .map(Arguments::of);
     } catch (IOException e) {
       throw new RuntimeException(e);

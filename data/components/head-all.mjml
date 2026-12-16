@@ -1,0 +1,48 @@
+<mjml>
+  <mj-head>
+    <mj-title>Head components</mj-title>
+    <mj-preview>Preview text for the head components template</mj-preview>
+    <mj-breakpoint width="320px" />
+    <mj-font name="Raleway" href="https://fonts.googleapis.com/css?family=Raleway" />
+    <mj-font name="Comic" href="https://fonts.googleapis.com/css?family=Comic+Neue" />
+    <mj-attributes>
+      <mj-all font-family="Raleway, Arial, sans-serif" />
+      <mj-text color="#333333" font-size="15px" line-height="20px" />
+      <mj-button background-color="#1a1a1a" />
+      <mj-class name="title" font-size="24px" font-weight="bold" color="#000000" />
+      <mj-class name="muted" color="#777777" />
+      <mj-section background-color="#f0f0f0" />
+    </mj-attributes>
+    <mj-style>
+      .highlight { color: #ff0000; }
+    </mj-style>
+    <mj-style inline="inline">
+      .inlined { text-decoration: underline; }
+    </mj-style>
+    <mj-html-attributes>
+      <mj-selector path=".with-attribute div">
+        <mj-html-attribute name="data-test">value</mj-html-attribute>
+      </mj-selector>
+    </mj-html-attributes>
+    <mj-raw>
+      <!-- a raw comment in the head -->
+    </mj-raw>
+  </mj-head>
+  <mj-body background-color="#ffffff">
+    <mj-section>
+      <mj-column>
+        <mj-text mj-class="title">Title from mj-class</mj-text>
+        <mj-text mj-class="muted">Muted text from mj-class</mj-text>
+        <mj-text mj-class="title muted">Both classes</mj-text>
+        <mj-text css-class="highlight with-attribute">Styled text <span>with a span</span></mj-text>
+        <mj-button>Button with head defaults</mj-button>
+      </mj-column>
+    </mj-section>
+    <mj-section>
+      <mj-column>
+        <mj-text font-family="Comic">Text with another font</mj-text>
+        <mj-button font-family="Comic" background-color="#00ff00">Green button</mj-button>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

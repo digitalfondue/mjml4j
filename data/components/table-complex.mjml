@@ -1,0 +1,40 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-table cellpadding="2" cellspacing="3" width="100%" color="#333333" font-family="Arial, sans-serif" font-size="12px" line-height="16px" table-layout="fixed" role="presentation">
+          <thead>
+            <tr style="border-bottom: 1px solid #000000;">
+              <th>head 1</th>
+              <th>head 2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>cell 1.1</td>
+              <td>cell 1.2</td>
+            </tr>
+            <tr>
+              <td colspan="2">cell spanning two columns</td>
+            </tr>
+          </tbody>
+        </mj-table>
+        <mj-table width="200px" border="1px solid #ff0000" align="left">
+          <tr>
+            <td>a &lt; b and c &gt; d &amp; e</td>
+          </tr>
+        </mj-table>
+        <mj-table>
+          <tr>
+            <td>
+              <a href="https://example.com/">a link in a table</a>
+            </td>
+            <td>
+              <b>bold</b>
+            </td>
+          </tr>
+        </mj-table>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

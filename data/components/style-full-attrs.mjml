@@ -1,0 +1,18 @@
+<mjml>
+  <mj-head>
+    <mj-style
+      inline="inline"
+    >
+      .custom-class { color: #ff0000; }
+    </mj-style>
+  </mj-head>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-text>
+          content
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

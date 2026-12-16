@@ -1,0 +1,38 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-image
+          alt="alt text"
+          href="https://example.com/target"
+          name="custom-name"
+          src="https://example.com/img.png"
+          srcset="https://example.com/img.png 1x, https://example.com/img2x.png 2x"
+          sizes="100px"
+          title="custom title"
+          rel="noopener"
+          align="left"
+          border="1px solid #ff0000"
+          border-bottom="1px dashed #00ff00"
+          border-left="1px dotted #0000ff"
+          border-right="2px double #ffff00"
+          border-top="1px solid #ff00ff"
+          border-radius="5px"
+          container-background-color="#123456"
+          fluid-on-mobile="true"
+          padding="10px 20px 30px 40px"
+          padding-bottom="10px"
+          padding-left="10px"
+          padding-right="10px"
+          padding-top="10px"
+          target="_blank"
+          width="200px"
+          height="10px"
+          max-height="100px"
+          font-size="14px"
+          usemap="#image-map"
+        />
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

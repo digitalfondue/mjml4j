@@ -1,0 +1,38 @@
+<mjml>
+  <mj-body>
+    <mj-section>
+      <mj-column>
+        <mj-accordion>
+          <mj-accordion-element
+            background-color="#123456"
+            border="1px solid #ff0000"
+            font-family="Georgia, serif"
+            icon-align="top"
+            icon-width="30px"
+            icon-height="30px"
+            icon-wrapped-url="https://example.com/chevron-right.png"
+            icon-wrapped-alt="wrapped-alt"
+            icon-unwrapped-url="https://example.com/chevron-left.png"
+            icon-unwrapped-alt="unwrapped-alt"
+            icon-position="left"
+          >
+            <mj-accordion-title>
+              Title
+            </mj-accordion-title>
+            <mj-accordion-text>
+              Text
+            </mj-accordion-text>
+          </mj-accordion-element>
+          <mj-accordion-element>
+            <mj-accordion-title>
+              Title 2
+            </mj-accordion-title>
+            <mj-accordion-text>
+              Text
+            </mj-accordion-text>
+          </mj-accordion-element>
+        </mj-accordion>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>
