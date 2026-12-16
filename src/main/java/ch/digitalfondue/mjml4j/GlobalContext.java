@@ -32,8 +32,7 @@ class GlobalContext {
           "Lato", "https://fonts.googleapis.com/css?family=Lato:300,400,500,700",
           "Roboto", "https://fonts.googleapis.com/css?family=Roboto:300,400,500,700",
           "Ubuntu", "https://fonts.googleapis.com/css?family=Ubuntu:300,400,500,700");
-  // the head styles are lazily evaluated: they can depend on the breakpoint, which can be
-  // defined in the head (mj-breakpoint) after the components have been processed
+
   final LinkedHashMap<String, Supplier<String>> headStyle = new LinkedHashMap<>();
   final List<Supplier<String>> componentsHeadStyle = new ArrayList<>();
 

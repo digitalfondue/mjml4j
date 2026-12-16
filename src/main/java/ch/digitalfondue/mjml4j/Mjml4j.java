@@ -621,8 +621,6 @@ public final class Mjml4j {
         throw new IllegalStateException("Circular inclusion detected on file : " + resolvedPath);
       }
     } catch (NoSuchFileException e) {
-      // mjml consider a non existent file as a denied include (the path is not within the allowed
-      // roots)
       return new MjmlComponentRaw(element, parent, context, MJ_INCLUDE_DENIED);
     } catch (IOException e) {
       resource = "<!-- mj-include fails to read file : " + path + " at " + resolvedPath + " -->";
