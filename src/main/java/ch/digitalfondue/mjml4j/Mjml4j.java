@@ -486,9 +486,9 @@ public final class Mjml4j {
 
   private static final String FONT_FAMILY_PROPERTY = "font-family:";
 
-
   // a regexp-less version of the mjml one, was identified as a perf bottleneck...
-  // we search the string "font-family:" and we collect the declared font families in the generated text.
+  // we search the string "font-family:" and we collect the declared font families in the generated
+  // text.
   private static List<String> findFontsToImport(String content, GlobalContext context) {
     var declaredFontFamilies = new StringBuilder();
     var seenValues = new HashSet<String>();
