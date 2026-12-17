@@ -11,7 +11,6 @@ import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.*;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.w3c.dom.Comment;
 import org.w3c.dom.Element;
@@ -463,20 +462,7 @@ public final class Mjml4j {
 
   // https://github.com/mjmlio/mjml/blob/master/packages/mjml-core/src/helpers/fonts.js
   private static void buildFontsTags(String content, GlobalContext context, StringBuilder sb) {
-    var fontsToImport = new ArrayList<String>();
-    for (var font : context.fonts.entrySet()) {
-      var quotedKey = Pattern.quote(font.getKey());
-      var pattern =
-          Pattern.compile(
-              "\"[^\"]*font-family:[^\"]*" + quotedKey + "[^\"]*\"",
-              Pattern.MULTILINE | Pattern.CASE_INSENSITIVE);
-      var inlinePattern =
-          Pattern.compile(
-              "font-family:[^;}]*" + quotedKey, Pattern.MULTILINE | Pattern.CASE_INSENSITIVE);
-      if (pattern.matcher(content).find() || inlinePattern.matcher(content).find()) {
-        fontsToImport.add(font.getValue());
-      }
-    }
+    var fontsToImport = findFontsToImport(content, context);
 
     if (fontsToImport.isEmpty()) {
       return;
@@ -496,6 +482,98 @@ public final class Mjml4j {
     }
     sb.append("  </style>\n");
     sb.append("  <!--<![endif]-->\n");
+  }
+
+  private static final String FONT_FAMILY_PROPERTY = "font-family:";
+
+
+  // a regexp-less version of the mjml one, was identified as a perf bottleneck...
+  // we search the string "font-family:" and we collect the declared font families in the generated text.
+  private static List<String> findFontsToImport(String content, GlobalContext context) {
+    var declaredFontFamilies = new StringBuilder();
+    var seenValues = new HashSet<String>();
+    collectQuotedFontFamilies(content, declaredFontFamilies, seenValues);
+    for (var inlineStyle : context.inlineStyles) {
+      collectInlineFontFamilies(inlineStyle, declaredFontFamilies, seenValues);
+    }
+
+    var fontsToImport = new ArrayList<String>();
+    var declared = declaredFontFamilies.toString();
+    for (var font : context.fonts.entrySet()) {
+      if (!declared.isEmpty() && declared.contains(asciiLowerCase(font.getKey()))) {
+        fontsToImport.add(font.getValue());
+      }
+    }
+    return fontsToImport;
+  }
+
+  // Adds the values of the font-family declarations of the content which are inside
+  // a quoted value: the value is the text following the declaration, up to the next '"'.
+  private static void collectQuotedFontFamilies(
+      String content, StringBuilder values, Set<String> seenValues) {
+    var length = content.length();
+    var quoteSeen = false;
+    for (var i = 0; i < length; i++) {
+      var c = content.charAt(i);
+      if (c == '"') {
+        quoteSeen = true;
+      } else if (quoteSeen && isFontFamilyPropertyAt(content, i)) {
+        var start = i + FONT_FAMILY_PROPERTY.length();
+        var end = start;
+        while (end < length && content.charAt(end) != '"') {
+          end++;
+        }
+        // the quoted value must be closed
+        if (end < length) {
+          addFontFamilyValue(values, seenValues, content.substring(start, end));
+        }
+      }
+    }
+  }
+
+  // Adds the values of the font-family declarations of a css string: the value is
+  // the text following the declaration, up to the next ';' or '}'.
+  private static void collectInlineFontFamilies(
+      String css, StringBuilder values, Set<String> seenValues) {
+    var length = css.length();
+    for (var i = 0; i < length; i++) {
+      if (!isFontFamilyPropertyAt(css, i)) {
+        continue;
+      }
+      var start = i + FONT_FAMILY_PROPERTY.length();
+      var end = start;
+      while (end < length && css.charAt(end) != ';' && css.charAt(end) != '}') {
+        end++;
+      }
+      addFontFamilyValue(values, seenValues, css.substring(start, end));
+    }
+  }
+
+  private static boolean isFontFamilyPropertyAt(String value, int offset) {
+    var c = value.charAt(offset);
+    return (c == 'f' || c == 'F')
+        && value.regionMatches(
+            true, offset, FONT_FAMILY_PROPERTY, 0, FONT_FAMILY_PROPERTY.length());
+  }
+
+  // The collected values are joined by a '\n': a font name cannot contain one, so searching a font
+  // name in the result does not require iterating over each value.
+  private static void addFontFamilyValue(
+      StringBuilder values, Set<String> seenValues, String value) {
+    var lowerCaseValue = asciiLowerCase(value);
+    if (seenValues.add(lowerCaseValue)) {
+      values.append(lowerCaseValue).append('\n');
+    }
+  }
+
+  // Pattern.CASE_INSENSITIVE, used before, only folds ascii characters.
+  private static String asciiLowerCase(String value) {
+    var res = new char[value.length()];
+    for (var i = 0; i < res.length; i++) {
+      var c = value.charAt(i);
+      res[i] = c >= 'A' && c <= 'Z' ? (char) (c + ('a' - 'A')) : c;
+    }
+    return new String(res);
   }
 
   private static MjmlComponent.MjmlRootComponent buildMjmlDocument(
