@@ -13,6 +13,7 @@ import org.w3c.dom.Element;
 abstract class BaseComponent {
 
   private final Element element;
+  private final String tagName;
   private final List<BaseComponent> children = new ArrayList<>();
   private BaseComponent parent;
   int index;
@@ -24,6 +25,7 @@ abstract class BaseComponent {
 
   BaseComponent(Element element, BaseComponent parent, GlobalContext context) {
     this.element = element;
+    this.tagName = element.getNodeName().toLowerCase(Locale.ROOT);
     this.parent = parent;
     this.context = context;
     if (parent != null) {
@@ -104,7 +106,7 @@ abstract class BaseComponent {
   }
 
   final String getTagName() {
-    return element.getNodeName().toLowerCase(Locale.ROOT);
+    return tagName;
   }
 
   boolean isRawElement() {
