@@ -1,18 +1,25 @@
 name: Publish package to the Maven Central Repository
+
 on:
   push:
     tags:
       - mjml4j-*
+
 jobs:
   publish:
+
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - name: Set up Java
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
         with:
           java-version: '17'
-          distribution: 'corretto'
+          distribution: corretto
+          cache: maven
+      - name: Maven -v
+        run: ./mvnw -v
       - name: Publish package
         env:
           JRELEASER_MAVENCENTRAL_SONATYPE_USERNAME: ${{ secrets.TOKEN_JRELEASER_SONATYPE_USERNAME }}
