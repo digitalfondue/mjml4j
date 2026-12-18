@@ -243,11 +243,11 @@ public final class Mjml4j {
     return head != null ? head.renderMjml(renderer) : new StringBuilder(0);
   }
 
-  private static String renderBody(
+  private static CharSequence renderBody(
       MjmlComponent.MjmlRootComponent rootComponent, HtmlRenderer renderer) {
     renderer.increaseDepth();
     var body = findFirstComponent(rootComponent, "mj-body");
-    return body != null ? body.renderMjml(renderer).toString() : "";
+    return body != null ? body.renderMjml(renderer) : new StringBuilder();
   }
 
   /**
