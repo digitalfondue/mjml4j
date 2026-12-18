@@ -23,5 +23,10 @@ jobs:
         cache: maven
     - name: Maven -v
       run: ./mvnw -v
+    # the formatting check (spotless + google-java-format 2.0.0) only runs on java 21
     - name: Build with Maven (includes formatting check)
+      if: matrix.java == '21'
       run: ./mvnw -B verify --file pom.xml
+    - name: Build with Maven
+      if: matrix.java != '21'
+      run: ./mvnw -B verify --file pom.xml -Dspotless.check.skip=true
