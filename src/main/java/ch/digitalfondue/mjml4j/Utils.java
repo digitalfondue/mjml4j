@@ -35,15 +35,12 @@ class Utils {
   }
 
   static String parseIntNumberPart(String s) {
-    var res = new StringBuilder();
-    for (var c : s.toCharArray()) {
-      if (c >= '0' && c <= '9') {
-        res.append(c);
-      } else {
-        break;
-      }
+    var end = 0;
+    var length = s.length();
+    while (end < length && s.charAt(end) >= '0' && s.charAt(end) <= '9') {
+      end++;
     }
-    return res.toString();
+    return s.substring(0, end);
   }
 
   static <K, V> LinkedHashMap<K, V> mergeLeft(LinkedHashMap<K, V> f, LinkedHashMap<K, V> f2) {
