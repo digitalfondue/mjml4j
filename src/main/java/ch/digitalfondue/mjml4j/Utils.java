@@ -13,7 +13,17 @@ class Utils {
   }
 
   static boolean isNullOrWhiteSpace(StringBuilder v) {
-    return v == null || v.isEmpty() || v.toString().isBlank(); // TODO OPTIMIZE
+    return v == null || v.isEmpty() || isBlank(v);
+  }
+
+  private static boolean isBlank(CharSequence v) {
+    int end = v.length();
+    for (var i = 0; i < end; i++) {
+      if (!Character.isWhitespace(v.charAt(i))) {
+        return false;
+      }
+    }
+    return true;
   }
 
   static boolean isNullOrEmpty(String v) {
@@ -42,20 +52,12 @@ class Utils {
 
   static <K, V> LinkedHashMap<K, V> mergeLeft(
       LinkedHashMap<K, V> f, LinkedHashMap<K, V> f2, LinkedHashMap<K, V> f3) {
-    var res = new LinkedHashMap<K, V>();
-
-    List<Map.Entry<K, V>> entries = new ArrayList<>(f.entrySet());
+    var res = new LinkedHashMap<>(f);
     if (f2 != null) {
-      entries.addAll(f2.entrySet());
+      res.putAll(f2);
     }
     if (f3 != null) {
-      entries.addAll(f3.entrySet());
-    }
-
-    for (var entry : entries) {
-      if (entry != null) {
-        res.put(entry.getKey(), entry.getValue());
-      }
+      res.putAll(f3);
     }
     return res;
   }
