@@ -77,12 +77,12 @@ class MjmlComponentCarousel extends BaseComponent.BodyComponent {
     var res = new StringBuilder();
     res.append(
         """
-                .mj-carousel {
-                  -webkit-user-select: none;
-                  -moz-user-select: none;
-                  user-select: none;
-                }
-                """);
+        .mj-carousel {
+          -webkit-user-select: none;
+          -moz-user-select: none;
+          user-select: none;
+        }
+        """);
 
     res.append(".mj-carousel-").append(carouselId).append("-icons-cell {");
     res.append("  display: table-cell !important;");
@@ -91,18 +91,18 @@ class MjmlComponentCarousel extends BaseComponent.BodyComponent {
 
     res.append(
         """
-                .mj-carousel-radio,
-                .mj-carousel-next,
-                .mj-carousel-previous {
-                  display: none !important;
-                }
+        .mj-carousel-radio,
+        .mj-carousel-next,
+        .mj-carousel-previous {
+          display: none !important;
+        }
 
-                .mj-carousel-thumbnail,
-                .mj-carousel-next,
-                .mj-carousel-previous {
-                  touch-action: manipulation;
-                }
-                """);
+        .mj-carousel-thumbnail,
+        .mj-carousel-next,
+        .mj-carousel-previous {
+          touch-action: manipulation;
+        }
+        """);
 
     for (int i = 0; i < carouselImagesCount; i++) {
       res.append(".mj-carousel-")
@@ -116,10 +116,10 @@ class MjmlComponentCarousel extends BaseComponent.BodyComponent {
     }
     res.append(
         """
-                {
-                  display: none !important;
-                }
-                """);
+        {
+          display: none !important;
+        }
+        """);
 
     for (int i = 0; i < carouselImagesCount; i++) {
       res.append(".mj-carousel-")
@@ -136,13 +136,13 @@ class MjmlComponentCarousel extends BaseComponent.BodyComponent {
     }
     res.append(
         """
-                {
-                  display: block !important;
-                }
+        {
+          display: block !important;
+        }
 
-                .mj-carousel-previous-icons,
-                .mj-carousel-next-icons,
-                """);
+        .mj-carousel-previous-icons,
+        .mj-carousel-next-icons,
+        """);
 
     for (int i = 0; i < carouselImagesCount; i++) {
       res.append(".mj-carousel-")
@@ -172,10 +172,10 @@ class MjmlComponentCarousel extends BaseComponent.BodyComponent {
     }
     res.append(
         """
-                 {
-                  display: block !important;
-                }
-                """);
+         {
+          display: block !important;
+        }
+        """);
 
     for (int i = 0; i < carouselImagesCount; i++) {
       res.append(".mj-carousel-")
@@ -216,11 +216,11 @@ class MjmlComponentCarousel extends BaseComponent.BodyComponent {
 
     res.append(
         """
-                .mj-carousel-image img + div,
-                .mj-carousel-thumbnail img + div {
-                  display: none !important;
-                }
-                """);
+        .mj-carousel-image img + div,
+        .mj-carousel-thumbnail img + div {
+          display: none !important;
+        }
+        """);
 
     for (int i = 0; i < carouselImagesCount; i++) {
       res.append(".mj-carousel-")
@@ -234,10 +234,10 @@ class MjmlComponentCarousel extends BaseComponent.BodyComponent {
     }
     res.append(
         """
-                 {
-                 display: none !important;
-                }
-                """);
+         {
+         display: none !important;
+        }
+        """);
 
     res.append(".mj-carousel-thumbnail:hover {\n");
     res.append("  border-color: ")
@@ -260,30 +260,30 @@ class MjmlComponentCarousel extends BaseComponent.BodyComponent {
     }
     res.append(
         """
-                 {
-                  display: block !important;
-                }
-                """);
+         {
+          display: block !important;
+        }
+        """);
 
     res.append(
         """
-                .mj-carousel noinput { display:block !important; }
-                .mj-carousel noinput .mj-carousel-image-1 { display: block !important;  }
-                .mj-carousel noinput .mj-carousel-arrows,
-                .mj-carousel noinput .mj-carousel-thumbnails { display: none !important; }
+        .mj-carousel noinput { display:block !important; }
+        .mj-carousel noinput .mj-carousel-image-1 { display: block !important;  }
+        .mj-carousel noinput .mj-carousel-arrows,
+        .mj-carousel noinput .mj-carousel-thumbnails { display: none !important; }
 
-                [owa] .mj-carousel-thumbnail { display: none !important; }
+        [owa] .mj-carousel-thumbnail { display: none !important; }
 
-                @media screen yahoo {
-                """);
+        @media screen yahoo {
+        """);
     res.append("    .mj-carousel-").append(carouselId).append("-icons-cell,\n");
     res.append(
         """
-                    .mj-carousel-previous-icons,
-                    .mj-carousel-next-icons {
-                      display: none !important;
-                    }
-                """);
+            .mj-carousel-previous-icons,
+            .mj-carousel-next-icons {
+              display: none !important;
+            }
+        """);
     res.append("    .mj-carousel-")
         .append(carouselId)
         .append("-radio-1:checked ")

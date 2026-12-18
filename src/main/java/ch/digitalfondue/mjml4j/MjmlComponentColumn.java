@@ -35,10 +35,7 @@ class MjmlComponentColumn extends BaseComponent.BodyComponent {
   }
 
   private int getSectionColumnCount() {
-    return getParent().getChildren().stream()
-        .filter(f -> !f.isRawElement())
-        .mapToInt((v) -> 1)
-        .sum();
+    return getParent().getChildren().stream().filter(f -> !f.isRawElement()).mapToInt(v -> 1).sum();
   }
 
   // column gutter: the gutter is defined on the parent mj-section

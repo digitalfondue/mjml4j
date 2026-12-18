@@ -318,25 +318,23 @@ class Utils {
   static String minifyOutlookConditionals(CharSequence seq) {
     return FIND_OUTLOOK_CONDITIONALS_MINIFY
         .matcher(seq)
-        .replaceAll(
-            (match) -> {
-              var prefix = match.group(1);
-              var content = match.group(2);
-              var suffix = match.group(3);
-              var processedContent =
-                  TWO_OR_MORE_SPACES
-                      .matcher(
-                          FIND_SPACES_BETWEEN_TAGS
-                              .matcher(content)
-                              .replaceAll(
-                                  (spacesMatch) -> {
-                                    var spacesMatchPrefix = spacesMatch.group(1);
-                                    var spacesMatchSuffix = spacesMatch.group(3);
-                                    return spacesMatchPrefix + spacesMatchSuffix;
-                                  }))
-                      .replaceAll(" ");
-              return prefix + processedContent + suffix;
-            });
+        .replaceAll(match -> {
+          var prefix = match.group(1);
+          var content = match.group(2);
+          var suffix = match.group(3);
+          var processedContent =
+              TWO_OR_MORE_SPACES
+                  .matcher(
+                      FIND_SPACES_BETWEEN_TAGS
+                          .matcher(content)
+                          .replaceAll(spacesMatch -> {
+                            var spacesMatchPrefix = spacesMatch.group(1);
+                            var spacesMatchSuffix = spacesMatch.group(3);
+                            return spacesMatchPrefix + spacesMatchSuffix;
+                          }))
+                  .replaceAll(" ");
+          return prefix + processedContent + suffix;
+        });
   }
 
   /** return true if the element has: 0 child or only empty text nodes */

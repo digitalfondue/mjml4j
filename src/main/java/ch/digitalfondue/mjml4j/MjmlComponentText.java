@@ -89,10 +89,10 @@ class MjmlComponentText extends BaseComponent.BodyComponent {
     res.append(
         Utils.conditionalTag(
             """
-                </td>
-                </tr>
-                </table>
-                """));
+            </td>
+            </tr>
+            </table>
+            """));
 
     return res;
   }

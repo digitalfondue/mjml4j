@@ -179,9 +179,9 @@ class MjmlComponentNavbar extends BaseComponent.BodyComponent {
     res.append(
         conditionalTag(
             """
-                </tr>
-                </table>
-                """));
+            </tr>
+            </table>
+            """));
     res.append("</div>");
     return res;
   }
